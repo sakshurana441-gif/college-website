@@ -1,0 +1,3170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admission Form | SDGP Barkot</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            color: #172033;
+
+            /* BACKGROUND IMAGE */
+            background:
+                linear-gradient(
+                    rgba(4, 20, 47, 0.35),
+                    rgba(4, 20, 47, 0.35)
+                ),
+                url("images/gallery2.jpg");
+
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+
+            min-height: 100vh;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+
+        /* =================================================
+           NAVBAR
+        ================================================= */
+
+        .navbar {
+            width: 100%;
+            min-height: 82px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 10px 45px;
+
+            position: sticky;
+            top: 0;
+
+            z-index: 1000;
+
+            background:
+                linear-gradient(
+                    110deg,
+                    rgba(4, 20, 47, 0.94),
+                    rgba(7, 47, 107, 0.90),
+                    rgba(3, 105, 161, 0.88)
+                );
+
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+
+            box-shadow:
+                0 7px 25px rgba(0,0,0,0.20);
+        }
+
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+
+        .logo-area img {
+            width: 58px;
+            height: 58px;
+
+            object-fit: cover;
+
+            border-radius: 50%;
+
+            background: white;
+
+            border: 2px solid white;
+
+            box-shadow:
+                0 0 0 4px rgba(56,189,248,0.20),
+                0 5px 15px rgba(0,0,0,0.25);
+        }
+
+
+        .college-name h2 {
+            color: white;
+
+            font-size: 22px;
+
+            letter-spacing: 0.7px;
+        }
+
+
+        .college-name p {
+            color: #dbeafe;
+
+            font-size: 12px;
+
+            line-height: 1.35;
+        }
+
+
+        .nav-links {
+            display: flex;
+
+            align-items: center;
+
+            gap: 5px;
+        }
+
+
+        .nav-links a {
+            position: relative;
+
+            color: #e0f2fe;
+
+            font-size: 15px;
+
+            font-weight: bold;
+
+            padding: 12px 16px;
+
+            border-radius: 8px;
+
+            transition: 0.3s ease;
+        }
+
+
+        .nav-links a:hover {
+            color: white;
+
+            background:
+                rgba(56,189,248,0.16);
+
+            transform:
+                translateY(-2px);
+        }
+
+
+        .nav-links a::after {
+            content: "";
+
+            position: absolute;
+
+            left: 50%;
+            bottom: 5px;
+
+            width: 0;
+            height: 3px;
+
+            border-radius: 10px;
+
+            background: #38bdf8;
+
+            transform: translateX(-50%);
+
+            transition: 0.3s ease;
+        }
+
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 55%;
+        }
+
+
+        .nav-links a.active {
+            background:
+                rgba(255,255,255,0.10);
+
+            color: white;
+        }
+
+
+
+        /* =================================================
+           HERO
+        ================================================= */
+
+        .hero {
+            min-height: 430px;
+
+            position: relative;
+
+            overflow: hidden;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            text-align: center;
+
+            color: white;
+
+            background:
+                linear-gradient(
+                    120deg,
+                    rgba(4,20,47,0.55),
+                    rgba(7,89,133,0.40),
+                    rgba(3,105,161,0.45),
+                    rgba(8,47,73,0.55)
+                );
+
+            background-size: 300% 300%;
+
+            animation:
+                gradientMove 10s ease infinite;
+        }
+
+
+        @keyframes gradientMove {
+
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+
+        }
+
+
+        .hero-content {
+            position: relative;
+
+            z-index: 5;
+
+            max-width: 850px;
+
+            padding: 30px;
+        }
+
+
+        .hero-badge {
+            display: inline-block;
+
+            padding: 8px 18px;
+
+            margin-bottom: 18px;
+
+            border-radius: 30px;
+
+            color: #e0f2fe;
+
+            background:
+                rgba(255,255,255,0.13);
+
+            border:
+                1px solid
+                rgba(125,211,252,0.45);
+
+            backdrop-filter:
+                blur(10px);
+
+            animation:
+                fadeDown 1s ease;
+        }
+
+
+        .hero h1 {
+            font-size: 58px;
+
+            margin-bottom: 15px;
+
+            text-shadow:
+                0 8px 30px rgba(0,0,0,0.40);
+
+            animation:
+                fadeUp 1s ease;
+        }
+
+
+        .hero h1 span {
+            color: #7dd3fc;
+        }
+
+
+        .hero p {
+            color: #e0f2fe;
+
+            font-size: 17px;
+
+            line-height: 1.8;
+
+            animation:
+                fadeUp 1.3s ease;
+        }
+
+
+        @keyframes fadeUp {
+
+            from {
+                opacity: 0;
+
+                transform:
+                    translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+
+                transform:
+                    translateY(0);
+            }
+
+        }
+
+
+        @keyframes fadeDown {
+
+            from {
+                opacity: 0;
+
+                transform:
+                    translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+
+                transform:
+                    translateY(0);
+            }
+
+        }
+
+
+
+        /* =================================================
+           FLOATING SHAPES
+        ================================================= */
+
+        .shape {
+            position: absolute;
+
+            border-radius: 50%;
+
+            opacity: 0.18;
+
+            filter: blur(1px);
+
+            animation:
+                floating 7s ease-in-out infinite;
+        }
+
+
+        .shape.one {
+            width: 190px;
+            height: 190px;
+
+            background: #38bdf8;
+
+            left: 5%;
+            top: 20%;
+        }
+
+
+        .shape.two {
+            width: 110px;
+            height: 110px;
+
+            background: #7dd3fc;
+
+            right: 13%;
+            top: 16%;
+
+            animation-delay: 1s;
+        }
+
+
+        .shape.three {
+            width: 250px;
+            height: 250px;
+
+            background: #0ea5e9;
+
+            right: -60px;
+            bottom: -100px;
+
+            animation-delay: 2s;
+        }
+
+
+        .shape.four {
+            width: 80px;
+            height: 80px;
+
+            background: #bae6fd;
+
+            left: 25%;
+            bottom: 15%;
+
+            animation-delay: 3s;
+        }
+
+
+        @keyframes floating {
+
+            0%,100% {
+                transform:
+                    translateY(0)
+                    rotate(0deg);
+            }
+
+            50% {
+                transform:
+                    translateY(-35px)
+                    rotate(180deg);
+            }
+
+        }
+
+
+
+        /* =================================================
+           FORM WRAPPER
+        ================================================= */
+
+        .form-wrapper {
+            width: 92%;
+
+            max-width: 1150px;
+
+            margin: -75px auto 80px;
+
+            position: relative;
+
+            z-index: 10;
+        }
+
+
+        /* =================================================
+           MAIN TRANSPARENT FORM CARD
+        ================================================= */
+
+        .admission-card {
+
+            /*
+                MAIN TRANSPARENT EFFECT
+            */
+
+            background:
+                rgba(255,255,255,0.38);
+
+            backdrop-filter:
+                blur(10px);
+
+            -webkit-backdrop-filter:
+                blur(10px);
+
+            border:
+                1px solid
+                rgba(255,255,255,0.55);
+
+            border-radius: 24px;
+
+            padding: 35px;
+
+            box-shadow:
+                0 25px 70px
+                rgba(0,0,0,0.25),
+
+                inset 0 1px 0
+                rgba(255,255,255,0.60);
+
+            transform-style: preserve-3d;
+
+            animation:
+                cardAppear 0.9s ease;
+        }
+
+
+        @keyframes cardAppear {
+
+            from {
+                opacity: 0;
+
+                transform:
+                    translateY(50px)
+                    rotateX(5deg);
+            }
+
+            to {
+                opacity: 1;
+
+                transform:
+                    translateY(0)
+                    rotateX(0);
+            }
+
+        }
+
+
+
+        /* =================================================
+           FORM HEADER
+        ================================================= */
+
+        .form-header {
+            text-align: center;
+
+            margin-bottom: 35px;
+        }
+
+
+        .form-header .icon {
+            width: 75px;
+            height: 75px;
+
+            margin:
+                auto auto 15px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 20px;
+
+            font-size: 35px;
+
+            background:
+                rgba(255,255,255,0.55);
+
+            border:
+                1px solid
+                rgba(255,255,255,0.70);
+
+            backdrop-filter:
+                blur(8px);
+
+            box-shadow:
+                0 12px 25px
+                rgba(14,165,233,0.20);
+
+            animation:
+                iconFloat 3s ease-in-out infinite;
+        }
+
+
+        @keyframes iconFloat {
+
+            0%,100% {
+                transform:
+                    translateY(0)
+                    rotateY(0);
+            }
+
+            50% {
+                transform:
+                    translateY(-8px)
+                    rotateY(12deg);
+            }
+
+        }
+
+
+        .form-header h2 {
+            color: #061a38;
+
+            font-size: 30px;
+
+            margin-bottom: 8px;
+
+            text-shadow:
+                0 2px 5px
+                rgba(255,255,255,0.6);
+        }
+
+
+        .form-header p {
+            color: #263b55;
+
+            font-weight: 500;
+        }
+
+
+
+        /* =================================================
+           PROGRESS
+        ================================================= */
+
+        .progress-area {
+            margin-bottom: 35px;
+        }
+
+
+        .progress-top {
+            display: flex;
+
+            justify-content: space-between;
+
+            color: #172b45;
+
+            font-size: 13px;
+
+            font-weight: bold;
+
+            margin-bottom: 8px;
+        }
+
+
+        .progress-bar {
+            width: 100%;
+
+            height: 8px;
+
+            background:
+                rgba(255,255,255,0.45);
+
+            border-radius: 20px;
+
+            overflow: hidden;
+
+            border:
+                1px solid
+                rgba(255,255,255,0.50);
+        }
+
+
+        .progress-fill {
+            width: 0%;
+
+            height: 100%;
+
+            border-radius: 20px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #0369a1,
+                    #38bdf8
+                );
+
+            transition:
+                width 0.5s ease;
+        }
+
+
+
+        /* =================================================
+           FORM SECTIONS - TRANSPARENT
+        ================================================= */
+
+        .form-section {
+
+            margin-bottom: 35px;
+
+            padding: 28px;
+
+            border-radius: 17px;
+
+            /*
+                SECTION TRANSPARENCY
+            */
+
+            background:
+                rgba(255,255,255,0.34);
+
+            backdrop-filter:
+                blur(8px);
+
+            -webkit-backdrop-filter:
+                blur(8px);
+
+            border:
+                1px solid
+                rgba(255,255,255,0.55);
+
+            box-shadow:
+                0 8px 25px
+                rgba(0,0,0,0.08),
+
+                inset 0 1px 0
+                rgba(255,255,255,0.50);
+
+            transition:
+                0.35s ease;
+        }
+
+
+        .form-section:hover {
+
+            background:
+                rgba(255,255,255,0.43);
+
+            box-shadow:
+                0 15px 35px
+                rgba(0,0,0,0.12);
+
+            transform:
+                translateY(-3px);
+        }
+
+
+        .section-heading {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 13px;
+
+            margin-bottom: 25px;
+        }
+
+
+        .section-number {
+
+            width: 42px;
+            height: 42px;
+
+            flex-shrink: 0;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 12px;
+
+            color: white;
+
+            font-weight: bold;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #075985,
+                    #0ea5e9
+                );
+
+            box-shadow:
+                0 8px 18px
+                rgba(14,165,233,0.25);
+        }
+
+
+        .section-heading h3 {
+
+            color: #061a38;
+
+            font-size: 20px;
+
+            text-shadow:
+                0 1px 3px
+                rgba(255,255,255,0.7);
+        }
+
+
+        .section-heading p {
+
+            color: #334b65;
+
+            font-size: 12px;
+
+            margin-top: 3px;
+        }
+
+
+
+        /* =================================================
+           FORM GRID
+        ================================================= */
+
+        .form-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 20px;
+        }
+
+
+        .form-group {
+            position: relative;
+        }
+
+
+        .form-group.full {
+            grid-column:
+                span 2;
+        }
+
+
+        .form-group label {
+
+            display: block;
+
+            color: #142a44;
+
+            font-size: 13px;
+
+            font-weight: bold;
+
+            margin-bottom: 8px;
+        }
+
+
+        .required {
+            color: #dc2626;
+        }
+
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+
+            width: 100%;
+
+            padding: 13px 14px;
+
+            border:
+                1.5px solid
+                rgba(255,255,255,0.70);
+
+            border-radius: 10px;
+
+            outline: none;
+
+            color: #172033;
+
+            /*
+                INPUTS ALSO SLIGHTLY TRANSPARENT
+            */
+
+            background:
+                rgba(255,255,255,0.68);
+
+            backdrop-filter:
+                blur(5px);
+
+            font-size: 14px;
+
+            transition:
+                border 0.3s ease,
+                box-shadow 0.3s ease,
+                transform 0.3s ease;
+        }
+
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: #64748b;
+        }
+
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+
+            border-color:
+                #0284c7;
+
+            background:
+                rgba(255,255,255,0.88);
+
+            box-shadow:
+                0 0 0 4px
+                rgba(14,165,233,0.15);
+
+            transform:
+                translateY(-2px);
+        }
+
+
+        .form-group textarea {
+
+            min-height: 110px;
+
+            resize: vertical;
+        }
+
+
+        .hint {
+
+            display: block;
+
+            margin-top: 5px;
+
+            color: #334b65;
+
+            font-size: 11px;
+        }
+
+
+
+        /* =================================================
+           PHOTO
+        ================================================= */
+
+        .photo-upload {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 25px;
+
+            padding: 20px;
+
+            border-radius: 14px;
+
+            border:
+                2px dashed
+                rgba(2,132,199,0.45);
+
+            background:
+                rgba(224,242,254,0.38);
+
+            backdrop-filter:
+                blur(5px);
+        }
+
+
+        .photo-preview {
+
+            width: 105px;
+
+            height: 125px;
+
+            flex-shrink: 0;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            overflow: hidden;
+
+            border-radius: 10px;
+
+            border:
+                2px solid
+                rgba(255,255,255,0.80);
+
+            background:
+                rgba(255,255,255,0.55);
+
+            color: #475569;
+
+            font-size: 12px;
+
+            text-align: center;
+        }
+
+
+        .photo-preview img {
+
+            width: 100%;
+
+            height: 100%;
+
+            object-fit: cover;
+
+            display: none;
+        }
+
+
+        .upload-info h4 {
+
+            color: #061a38;
+
+            margin-bottom: 8px;
+        }
+
+
+        .upload-info p {
+
+            color: #334b65;
+
+            font-size: 12px;
+
+            margin-bottom: 12px;
+        }
+
+
+        .upload-label {
+
+            display: inline-block;
+
+            padding: 10px 17px;
+
+            border-radius: 8px;
+
+            cursor: pointer;
+
+            color: white;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #0369a1,
+                    #0284c7
+                );
+
+            font-size: 13px;
+
+            font-weight: bold;
+
+            transition:
+                0.3s ease;
+        }
+
+
+        .upload-label:hover {
+
+            transform:
+                translateY(-3px);
+
+            box-shadow:
+                0 8px 18px
+                rgba(2,132,199,0.30);
+        }
+
+
+
+        /* =================================================
+           DOCUMENTS
+        ================================================= */
+
+        .document-box {
+
+            padding: 18px;
+
+            border-radius: 12px;
+
+            border:
+                1px dashed
+                rgba(100,116,139,0.45);
+
+            background:
+                rgba(248,250,252,0.38);
+
+            backdrop-filter:
+                blur(5px);
+
+            transition:
+                0.3s ease;
+        }
+
+
+        .document-box:hover {
+
+            border-color:
+                #38bdf8;
+
+            background:
+                rgba(240,249,255,0.55);
+        }
+
+
+        .document-box label {
+
+            display: block;
+
+            margin-bottom: 10px;
+
+            font-weight: bold;
+
+            font-size: 13px;
+
+            color: #142a44;
+        }
+
+
+
+        /* =================================================
+           TERMS
+        ================================================= */
+
+        .terms {
+
+            display: flex;
+
+            align-items: flex-start;
+
+            gap: 10px;
+
+            margin-top: 20px;
+
+            padding: 18px;
+
+            border-radius: 12px;
+
+            background:
+                rgba(224,242,254,0.45);
+
+            border:
+                1px solid
+                rgba(125,211,252,0.55);
+
+            backdrop-filter:
+                blur(6px);
+        }
+
+
+        .terms input {
+
+            width: 17px;
+
+            height: 17px;
+
+            margin-top: 2px;
+
+            accent-color:
+                #0284c7;
+        }
+
+
+        .terms label {
+
+            color: #263b55;
+
+            font-size: 13px;
+
+            line-height: 1.6;
+        }
+
+
+
+        /* =================================================
+           BUTTONS
+        ================================================= */
+
+        .form-buttons {
+
+            display: flex;
+
+            justify-content: center;
+
+            gap: 15px;
+
+            margin-top: 30px;
+        }
+
+
+        .btn {
+
+            border: none;
+
+            cursor: pointer;
+
+            padding: 14px 30px;
+
+            border-radius: 10px;
+
+            font-size: 14px;
+
+            font-weight: bold;
+
+            transition:
+                0.3s ease;
+        }
+
+
+        .btn-submit {
+
+            color: white;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #0369a1,
+                    #0284c7,
+                    #0ea5e9
+                );
+
+            box-shadow:
+                0 10px 25px
+                rgba(2,132,199,0.30);
+        }
+
+
+        .btn-submit:hover {
+
+            transform:
+                translateY(-5px);
+
+            box-shadow:
+                0 15px 30px
+                rgba(2,132,199,0.40);
+        }
+
+
+        .btn-reset {
+
+            color: #1e293b;
+
+            background:
+                rgba(255,255,255,0.55);
+
+            border:
+                1px solid
+                rgba(255,255,255,0.70);
+        }
+
+
+        .btn-reset:hover {
+
+            background:
+                rgba(255,255,255,0.75);
+
+            transform:
+                translateY(-3px);
+        }
+
+
+
+        /* =================================================
+           SUCCESS
+        ================================================= */
+
+        .success-message {
+
+            display: none;
+
+            margin-top: 25px;
+
+            padding: 22px;
+
+            border-radius: 14px;
+
+            text-align: center;
+
+            color: #166534;
+
+            background:
+                rgba(220,252,231,0.75);
+
+            border:
+                1px solid #86efac;
+
+            backdrop-filter:
+                blur(7px);
+
+            animation:
+                successPop 0.5s ease;
+        }
+
+
+        .success-message.show {
+            display: block;
+        }
+
+
+        .success-icon {
+
+            font-size: 35px;
+
+            margin-bottom: 8px;
+        }
+
+
+        @keyframes successPop {
+
+            from {
+
+                opacity: 0;
+
+                transform:
+                    scale(0.8);
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform:
+                    scale(1);
+            }
+
+        }
+
+
+
+        /* =================================================
+           FOOTER
+        ================================================= */
+
+        footer {
+
+            color: white;
+
+            padding-top: 55px;
+
+            background:
+                linear-gradient(
+                    120deg,
+                    rgba(4,20,47,0.94),
+                    rgba(7,31,77,0.93),
+                    rgba(6,59,92,0.93)
+                );
+
+            backdrop-filter:
+                blur(10px);
+        }
+
+
+        .footer-container {
+
+            width: 90%;
+
+            max-width: 1300px;
+
+            margin: auto;
+
+            display: grid;
+
+            grid-template-columns:
+                1.3fr 1fr 1.2fr 1fr;
+
+            gap: 40px;
+
+            padding-bottom: 45px;
+        }
+
+
+        .footer-box h3 {
+
+            display: inline-block;
+
+            color: white;
+
+            font-size: 18px;
+
+            margin-bottom: 18px;
+
+            padding-bottom: 8px;
+
+            border-bottom:
+                2px solid #38bdf8;
+        }
+
+
+        .footer-box p {
+
+            color: #bfdbfe;
+
+            font-size: 14px;
+
+            line-height: 1.8;
+        }
+
+
+        .footer-box ul {
+            list-style: none;
+        }
+
+
+        .footer-box li {
+            margin-bottom: 10px;
+        }
+
+
+        .footer-box a {
+
+            color: #bfdbfe;
+
+            transition:
+                0.3s ease;
+        }
+
+
+        .footer-box a:hover {
+
+            color: #38bdf8;
+
+            padding-left: 5px;
+        }
+
+
+        .copyright {
+
+            text-align: center;
+
+            padding: 18px;
+
+            color: #93c5fd;
+
+            font-size: 13px;
+
+            border-top:
+                1px solid
+                rgba(255,255,255,0.12);
+        }
+
+
+
+        /* =================================================
+           RESPONSIVE
+        ================================================= */
+
+        @media (max-width: 1000px) {
+
+            .navbar {
+
+                flex-direction: column;
+
+                gap: 15px;
+
+                padding: 15px;
+            }
+
+
+            .nav-links {
+
+                flex-wrap: wrap;
+
+                justify-content: center;
+            }
+
+
+            .footer-container {
+
+                grid-template-columns:
+                    1fr 1fr;
+            }
+
+        }
+
+
+        @media (max-width: 700px) {
+
+            .hero h1 {
+
+                font-size: 40px;
+            }
+
+
+            .form-wrapper {
+
+                width: 95%;
+            }
+
+
+            .admission-card {
+
+                padding: 20px;
+            }
+
+
+            .form-grid {
+
+                grid-template-columns:
+                    1fr;
+            }
+
+
+            .form-group.full {
+
+                grid-column:
+                    span 1;
+            }
+
+
+            .photo-upload {
+
+                flex-direction: column;
+
+                text-align: center;
+            }
+
+
+            .footer-container {
+
+                grid-template-columns:
+                    1fr;
+            }
+
+        }
+
+
+        @media (max-width: 500px) {
+
+            .college-name h2 {
+
+                font-size: 18px;
+            }
+
+
+            .college-name p {
+
+                font-size: 10px;
+            }
+
+
+            .logo-area img {
+
+                width: 50px;
+
+                height: 50px;
+            }
+
+
+            .hero {
+
+                min-height: 390px;
+            }
+
+
+            .hero h1 {
+
+                font-size: 32px;
+            }
+
+
+            .hero p {
+
+                font-size: 14px;
+            }
+
+
+            .form-buttons {
+
+                flex-direction: column;
+            }
+
+
+            .btn {
+
+                width: 100%;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =================================================
+         NAVBAR
+    ================================================= -->
+
+    <header>
+
+        <nav class="navbar">
+
+            <div class="logo-area">
+
+                <img
+                    src="images/logo.jpg"
+                    alt="SDGP Barkot Logo">
+
+                <div class="college-name">
+
+                    <h2>
+                        SDGP BARKOT
+                    </h2>
+
+                    <p>
+                        Satyanand Dimri Uttarakhand Government<br>
+                        Institute of Polytechnic, Barkot, Uttarkashi
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="nav-links">
+
+                <a href="index.html">
+                    Home
+                </a>
+
+                <a href="about.html">
+                    About
+                </a>
+
+                <a href="courses.html">
+                    Courses
+                </a>
+
+                <a href="gallery.html">
+                    Gallery
+                </a>
+
+                <a
+                    href="admission.html"
+                    class="active">
+                    Admission
+                </a>
+
+                <a href="contact.html">
+                    Contact
+                </a>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+
+
+    <!-- =================================================
+         HERO
+    ================================================= -->
+
+    <section class="hero">
+
+        <div class="shape one"></div>
+
+        <div class="shape two"></div>
+
+        <div class="shape three"></div>
+
+        <div class="shape four"></div>
+
+
+        <div class="hero-content">
+
+            <div class="hero-badge">
+                🎓 Admissions Open
+            </div>
+
+
+            <h1>
+
+                Begin Your
+                <span>
+                    Technical Journey
+                </span>
+
+            </h1>
+
+
+            <p>
+
+                Apply for admission at Satyanand Dimri
+                Uttarakhand Government Institute of
+                Polytechnic, Barkot.
+
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         ADMISSION FORM
+    ================================================= -->
+
+    <main class="form-wrapper">
+
+        <div class="admission-card">
+
+
+            <!-- FORM HEADER -->
+
+            <div class="form-header">
+
+                <div class="icon">
+                    🎓
+                </div>
+
+
+                <h2>
+                    Online Admission Form
+                </h2>
+
+
+                <p>
+                    Please fill in all required information carefully.
+                </p>
+
+            </div>
+
+
+
+            <!-- PROGRESS -->
+
+            <div class="progress-area">
+
+                <div class="progress-top">
+
+                    <span>
+                        Form Completion
+                    </span>
+
+                    <span id="progressText">
+                        0%
+                    </span>
+
+                </div>
+
+
+                <div class="progress-bar">
+
+                    <div
+                        class="progress-fill"
+                        id="progressFill">
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <form
+                id="admissionForm"
+                novalidate>
+
+
+                <!-- =================================================
+                     PERSONAL INFORMATION
+                ================================================= -->
+
+                <section class="form-section">
+
+                    <div class="section-heading">
+
+                        <div class="section-number">
+                            01
+                        </div>
+
+
+                        <div>
+
+                            <h3>
+                                Personal Information
+                            </h3>
+
+                            <p>
+                                Enter your basic personal details
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-grid">
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Full Name
+                                <span class="required">*</span>
+                            </label>
+
+                            <input
+                                type="text"
+                                name="fullName"
+                                placeholder="Enter your full name"
+                                required>
+
+                        </div>
+
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Father's Name
+                                <span class="required">*</span>
+                            </label>
+
+                            <input
+                                type="text"
+                                name="fatherName"
+                                placeholder="Enter father's name"
+                                required>
+
+                        </div>
+
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Mother's Name
+                                <span class="required">*</span>
+                            </label>
+
+                            <input
+                                type="text"
+                                name="motherName"
+                                placeholder="Enter mother's name"
+                                required>
+
+                        </div>
+
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Date of Birth
+                                <span class="required">*</span>
+                            </label>
+
+                            <input
+                                type="date"
+                                name="dob"
+                                id="dob"
+                                required>
+
+                        </div>
+
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Gender
+                                <span class="required">*</span>
+                            </label>
+
+                            <select
+                                name="gender"
+                                required>
+
+                                <option value="">
+                                    Select Gender
+                                </option>
+
+                                <option>
+                                    Male
+                                </option>
+
+                                <option>
+                                    Female
+                                </option>
+
+                                <option>
+                                    Other
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Category
+                                <span class="required">*</span>
+                            </label>
+
+                            <select
+                                name="category"
+                                required>
+
+                                <option value="">
+                                    Select Category
+                                </option>
+
+                                <option>
+                                    General
+                                </option>
+
+                                <option>
+                                    OBC
+                                </option>
+
+                                <option>
+                                    SC
+                                </option>
+
+                                <option>
+                                    ST
+                                </option>
+
+                                <option>
+                                    EWS
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                    </div>
+
+                </section>
+
+
+
+                <!-- =================================================
+                     CONTACT
+                ================================================= -->
+
+                <section class="form-section">
+
+                    <div class="section-heading">
+
+                        <div class="section-number">
+                            02
+                        </div>
+
+
+                        <div>
+
+                            <h3>
+                                Contact Information
+                            </h3>
+
+                            <p>
+                                Provide your communication details
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-grid">
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Mobile Number
+                                <span class="required">*</span>
+                            </label>
+
+                            <input
+                                type="tel"
+                                id="mobile"
+                                name="mobile"
+                                placeholder="10 digit mobile number"
+                                maxlength="10"
+                                required>
+
+                        </div>
+
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Email Address
+                                <span class="required">*</span>
+                            </label>
+
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                placeholder="example@gmail.com"
+                                required>
+
+                        </div>
+
+
+
+                        <div class="form-group full">
+
+                            <label>
+                                Complete Address
+                                <span class="required">*</span>
+                            </label>
+
+                            <textarea
+                                name="address"
+                                placeholder="Enter your complete address"
+                                required></textarea>
+
+                        </div>
+
+
+
+                        <div class="form-group">
+
+                            <label>
+                                District
+                                <span class="required">*</span>
+                            </label>
+
+                            <input
+                                type="text"
+                                name="district"
+                                placeholder="Enter district"
+                                required>
+
+                        </div>
+
+
+
+                        <div class="form-group">
+
+                            <label>
+                                State
+                                <span class="required">*</span>
+                            </label>
+
+                            <input
+                                type="text"
+                                name="state"
+                                value="Uttarakhand"
+                                required>
+
+                        </div>
+
+
+                    </div>
+
+                </section>
+
+
+
+                <!-- =================================================
+                     COURSE
+                ================================================= -->
+
+                <section class="form-section">
+
+                    <div class="section-heading">
+
+                        <div class="section-number">
+                            03
+                        </div>
+
+
+                        <div>
+
+                            <h3>
+                                Course & Academic Details
+                            </h3>
+
+                            <p>
+                                Select your preferred technical programme
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-grid">
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Course
+                                <span class="required">*</span>
+                            </label>
+
+                            <select
+                                name="course"
+                                required>
+
+                                <option value="">
+                                    Select Course
+                                </option>
+
+                                <option>
+                                    Diploma in Civil Engineering
+                                </option>
+
+                                <option>
+                                    Diploma in Information Technology
+                                </option>
+
+                                <option>
+                                    Diploma in Mechanical Engineering
+                                </option>
+
+                                <option>
+                                    Other
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Admission Type
+                                <span class="required">*</span>
+                            </label>
+
+                            <select
+                                name="admissionType"
+                                required>
+
+                                <option value="">
+                                    Select Type
+                                </option>
+
+                                <option>
+                                    First Year
+                                </option>
+
+                                <option>
+                                    Lateral Entry
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+
+                        <div class="form-group">
+
+                            <label>
+                                10th Board
+                                <span class="required">*</span>
+                            </label>
+
+                            <input
+                                type="text"
+                                name="board"
+                                placeholder="Enter board name"
+                                required>
+
+                        </div>
+
+
+
+                        <div class="form-group">
+
+                            <label>
+                                10th Passing Year
+                                <span class="required">*</span>
+                            </label>
+
+                            <input
+                                type="number"
+                                name="passingYear"
+                                min="2000"
+                                max="2030"
+                                placeholder="e.g. 2026"
+                                required>
+
+                        </div>
+
+
+
+                        <div class="form-group">
+
+                            <label>
+                                10th Percentage
+                                <span class="required">*</span>
+                            </label>
+
+                            <input
+                                type="number"
+                                id="percentage"
+                                name="percentage"
+                                min="0"
+                                max="100"
+                                step="0.01"
+                                placeholder="e.g. 78.50"
+                                required>
+
+                        </div>
+
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Roll Number
+                                <span class="required">*</span>
+                            </label>
+
+                            <input
+                                type="text"
+                                name="rollNumber"
+                                placeholder="Enter 10th roll number"
+                                required>
+
+                        </div>
+
+
+                    </div>
+
+                </section>
+
+
+
+                <!-- =================================================
+                     PHOTO
+                ================================================= -->
+
+                <section class="form-section">
+
+                    <div class="section-heading">
+
+                        <div class="section-number">
+                            04
+                        </div>
+
+
+                        <div>
+
+                            <h3>
+                                Applicant Photograph
+                            </h3>
+
+                            <p>
+                                Upload a recent passport-size photograph
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="photo-upload">
+
+
+                        <div
+                            class="photo-preview"
+                            id="photoPreview">
+
+                            Photo Preview
+
+                            <img
+                                id="previewImage"
+                                alt="Photo Preview">
+
+                        </div>
+
+
+
+                        <div class="upload-info">
+
+                            <h4>
+                                Upload Your Photograph
+                            </h4>
+
+                            <p>
+                                JPG / JPEG / PNG only.
+                                Maximum recommended size: 2 MB.
+                            </p>
+
+
+                            <label
+                                for="photo"
+                                class="upload-label">
+
+                                Choose Photo
+
+                            </label>
+
+
+                            <input
+                                type="file"
+                                id="photo"
+                                name="photo"
+                                accept="image/jpeg,image/png"
+                                hidden
+                                required>
+
+                        </div>
+
+
+                    </div>
+
+                </section>
+
+
+
+                <!-- =================================================
+                     DOCUMENTS
+                ================================================= -->
+
+                <section class="form-section">
+
+                    <div class="section-heading">
+
+                        <div class="section-number">
+                            05
+                        </div>
+
+
+                        <div>
+
+                            <h3>
+                                Required Documents
+                            </h3>
+
+                            <p>
+                                Upload supporting documents
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-grid">
+
+
+                        <div class="document-box">
+
+                            <label>
+                                10th Marksheet
+                                <span class="required">*</span>
+                            </label>
+
+                            <input
+                                type="file"
+                                name="marksheet"
+                                accept=".pdf,.jpg,.jpeg,.png"
+                                required>
+
+                            <span class="hint">
+                                PDF / JPG / PNG
+                            </span>
+
+                        </div>
+
+
+
+                        <div class="document-box">
+
+                            <label>
+                                Transfer Certificate
+                            </label>
+
+                            <input
+                                type="file"
+                                name="tc"
+                                accept=".pdf,.jpg,.jpeg,.png">
+
+                            <span class="hint">
+                                PDF / JPG / PNG
+                            </span>
+
+                        </div>
+
+
+
+                        <div class="document-box">
+
+                            <label>
+                                Category Certificate
+                            </label>
+
+                            <input
+                                type="file"
+                                name="categoryCertificate"
+                                accept=".pdf,.jpg,.jpeg,.png">
+
+                            <span class="hint">
+                                If applicable
+                            </span>
+
+                        </div>
+
+
+
+                        <div class="document-box">
+
+                            <label>
+                                Domicile Certificate
+                            </label>
+
+                            <input
+                                type="file"
+                                name="domicile"
+                                accept=".pdf,.jpg,.jpeg,.png">
+
+                            <span class="hint">
+                                If applicable
+                            </span>
+
+                        </div>
+
+
+                    </div>
+
+                </section>
+
+
+
+                <!-- =================================================
+                     DECLARATION
+                ================================================= -->
+
+                <section class="form-section">
+
+                    <div class="section-heading">
+
+                        <div class="section-number">
+                            06
+                        </div>
+
+
+                        <div>
+
+                            <h3>
+                                Declaration
+                            </h3>
+
+                            <p>
+                                Confirm the information provided
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="terms">
+
+                        <input
+                            type="checkbox"
+                            id="declaration"
+                            required>
+
+
+                        <label for="declaration">
+
+                            I hereby declare that the information
+                            provided by me in this admission form is
+                            true and correct to the best of my
+                            knowledge. I understand that incorrect
+                            information may result in cancellation
+                            of my application.
+
+                        </label>
+
+                    </div>
+
+                </section>
+
+
+
+                <!-- BUTTONS -->
+
+                <div class="form-buttons">
+
+                    <button
+                        type="reset"
+                        class="btn btn-reset">
+
+                        Reset Form
+
+                    </button>
+
+
+                    <button
+                        type="submit"
+                        class="btn btn-submit">
+
+                        Submit Application 🚀
+
+                    </button>
+
+                </div>
+
+
+
+                <!-- SUCCESS -->
+
+                <div
+                    class="success-message"
+                    id="successMessage">
+
+                    <div class="success-icon">
+                        ✅
+                    </div>
+
+                    <h3>
+                        Application Form Validated Successfully!
+                    </h3>
+
+                    <p>
+                        Your form has passed the frontend validation.
+                        Connect this form to your backend/API to
+                        actually save the admission application.
+                    </p>
+
+                </div>
+
+
+            </form>
+
+        </div>
+
+    </main>
+
+
+
+    <!-- =================================================
+         FOOTER
+    ================================================= -->
+
+    <footer>
+
+        <div class="footer-container">
+
+
+            <div class="footer-box">
+
+                <h3>
+                    SDGP Barkot
+                </h3>
+
+                <p>
+                    Satyanand Dimri Uttarakhand Government
+                    Institute of Polytechnic, Barkot,
+                    Uttarkashi, Uttarakhand.
+                </p>
+
+            </div>
+
+
+
+            <div class="footer-box">
+
+                <h3>
+                    Quick Links
+                </h3>
+
+                <ul>
+
+                    <li>
+                        <a href="index.html">
+                            Home
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="about.html">
+                            About
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="courses.html">
+                            Courses
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="gallery.html">
+                            Gallery
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="admission.html">
+                            Admission
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="contact.html">
+                            Contact
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+
+            <div class="footer-box">
+
+                <h3>
+                    Important Links
+                </h3>
+
+                <ul>
+
+                    <li>
+                        <a
+                            href="https://www.aicte-india.org/"
+                            target="_blank">
+                            AICTE
+                        </a>
+                    </li>
+
+                    <li>
+                        <a
+                            href="https://ubter.in/"
+                            target="_blank">
+                            UBTER
+                        </a>
+                    </li>
+
+                    <li>
+                        <a
+                            href="https://uk.gov.in/"
+                            target="_blank">
+                            Government of Uttarakhand
+                        </a>
+                    </li>
+
+                    <li>
+                        <a
+                            href="https://scholarships.gov.in/"
+                            target="_blank">
+                            Scholarship Portal
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+
+            <div class="footer-box">
+
+                <h3>
+                    Contact Us
+                </h3>
+
+                <p>
+                    📍 Barkot, Uttarkashi,
+                    Uttarakhand
+                </p>
+
+                <p>
+                    📞 8171137187
+                </p>
+
+                <p>
+                    ✉ gpbarkot@gmail.com
+                </p>
+
+            </div>
+
+
+        </div>
+
+
+        <div class="copyright">
+
+            © 2026 SDGP Barkot.
+            All Rights Reserved.
+
+        </div>
+
+    </footer>
+
+
+
+    <!-- =================================================
+         JAVASCRIPT
+    ================================================= -->
+
+    <script>
+
+
+        /* =================================================
+           VARIABLES
+        ================================================= */
+
+        const form =
+            document.getElementById(
+                "admissionForm"
+            );
+
+
+        const progressFill =
+            document.getElementById(
+                "progressFill"
+            );
+
+
+        const progressText =
+            document.getElementById(
+                "progressText"
+            );
+
+
+        const successMessage =
+            document.getElementById(
+                "successMessage"
+            );
+
+
+        const photoInput =
+            document.getElementById(
+                "photo"
+            );
+
+
+        const previewImage =
+            document.getElementById(
+                "previewImage"
+            );
+
+
+
+        /* =================================================
+           PHOTO PREVIEW
+        ================================================= */
+
+        photoInput.addEventListener(
+            "change",
+            function () {
+
+                const file =
+                    this.files[0];
+
+
+                if (!file) {
+                    return;
+                }
+
+
+                if (
+                    !file.type.startsWith(
+                        "image/"
+                    )
+                ) {
+
+                    alert(
+                        "Please select a valid image file."
+                    );
+
+                    this.value = "";
+
+                    return;
+                }
+
+
+                if (
+                    file.size >
+                    2 * 1024 * 1024
+                ) {
+
+                    alert(
+                        "Photo size should be less than 2 MB."
+                    );
+
+                    this.value = "";
+
+                    return;
+                }
+
+
+                const reader =
+                    new FileReader();
+
+
+                reader.onload =
+                    function (event) {
+
+                        previewImage.src =
+                            event.target.result;
+
+                        previewImage.style.display =
+                            "block";
+
+                    };
+
+
+                reader.readAsDataURL(file);
+
+                updateProgress();
+
+            }
+        );
+
+
+
+        /* =================================================
+           MOBILE VALIDATION
+        ================================================= */
+
+        const mobile =
+            document.getElementById(
+                "mobile"
+            );
+
+
+        mobile.addEventListener(
+            "input",
+            function () {
+
+                this.value =
+                    this.value
+                    .replace(
+                        /[^0-9]/g,
+                        ""
+                    )
+                    .slice(
+                        0,
+                        10
+                    );
+
+                updateProgress();
+
+            }
+        );
+
+
+
+        /* =================================================
+           PERCENTAGE
+        ================================================= */
+
+        const percentage =
+            document.getElementById(
+                "percentage"
+            );
+
+
+        percentage.addEventListener(
+            "input",
+            function () {
+
+                let value =
+                    parseFloat(
+                        this.value
+                    );
+
+
+                if (value > 100) {
+                    this.value = 100;
+                }
+
+
+                if (value < 0) {
+                    this.value = 0;
+                }
+
+
+                updateProgress();
+
+            }
+        );
+
+
+
+        /* =================================================
+           PROGRESS BAR
+        ================================================= */
+
+        const inputs =
+            form.querySelectorAll(
+                "input, select, textarea"
+            );
+
+
+        function updateProgress() {
+
+            let completed = 0;
+
+            let total = 0;
+
+
+            inputs.forEach(
+                function (input) {
+
+                    if (
+                        input.type ===
+                        "submit" ||
+                        input.type ===
+                        "reset"
+                    ) {
+
+                        return;
+                    }
+
+
+                    if (
+                        input.required
+                    ) {
+
+                        total++;
+
+
+                        if (
+                            input.type ===
+                            "checkbox"
+                        ) {
+
+                            if (
+                                input.checked
+                            ) {
+
+                                completed++;
+                            }
+
+                        }
+
+                        else if (
+                            input.type ===
+                            "file"
+                        ) {
+
+                            if (
+                                input.files.length >
+                                0
+                            ) {
+
+                                completed++;
+                            }
+
+                        }
+
+                        else if (
+                            input.value.trim() !== ""
+                        ) {
+
+                            completed++;
+                        }
+
+                    }
+
+                }
+            );
+
+
+            const progress =
+                total === 0
+                    ? 0
+                    : Math.round(
+                        (
+                            completed /
+                            total
+                        ) * 100
+                    );
+
+
+            progressFill.style.width =
+                progress + "%";
+
+
+            progressText.textContent =
+                progress + "%";
+
+        }
+
+
+
+        inputs.forEach(
+            function (input) {
+
+                input.addEventListener(
+                    "input",
+                    updateProgress
+                );
+
+
+                input.addEventListener(
+                    "change",
+                    updateProgress
+                );
+
+            }
+        );
+
+
+
+        /* =================================================
+           FORM SUBMIT
+        ================================================= */
+
+        form.addEventListener(
+            "submit",
+            function (event) {
+
+                event.preventDefault();
+
+
+                if (
+                    !form.checkValidity()
+                ) {
+
+                    form.reportValidity();
+
+                    return;
+                }
+
+
+                const mobileValue =
+                    mobile.value.trim();
+
+
+                if (
+                    !/^[6-9][0-9]{9}$/.test(
+                        mobileValue
+                    )
+                ) {
+
+                    alert(
+                        "Please enter a valid 10-digit Indian mobile number."
+                    );
+
+                    mobile.focus();
+
+                    return;
+
+                }
+
+
+                const email =
+                    document.getElementById(
+                        "email"
+                    );
+
+
+                const emailPattern =
+                    /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+
+                if (
+                    !emailPattern.test(
+                        email.value.trim()
+                    )
+                ) {
+
+                    alert(
+                        "Please enter a valid email address."
+                    );
+
+                    email.focus();
+
+                    return;
+                }
+
+
+                const dob =
+                    document.getElementById(
+                        "dob"
+                    );
+
+
+                const selectedDate =
+                    new Date(
+                        dob.value
+                    );
+
+
+                const today =
+                    new Date();
+
+
+                if (
+                    selectedDate >= today
+                ) {
+
+                    alert(
+                        "Date of birth cannot be today or a future date."
+                    );
+
+                    dob.focus();
+
+                    return;
+                }
+
+
+                successMessage.classList.add(
+                    "show"
+                );
+
+
+                progressFill.style.width =
+                    "100%";
+
+
+                progressText.textContent =
+                    "100%";
+
+
+                successMessage.scrollIntoView({
+
+                    behavior:
+                        "smooth",
+
+                    block:
+                        "center"
+
+                });
+
+            }
+        );
+
+
+
+        /* =================================================
+           RESET
+        ================================================= */
+
+        form.addEventListener(
+            "reset",
+            function () {
+
+                setTimeout(
+                    function () {
+
+                        progressFill.style.width =
+                            "0%";
+
+
+                        progressText.textContent =
+                            "0%";
+
+
+                        successMessage.classList.remove(
+                            "show"
+                        );
+
+
+                        previewImage.style.display =
+                            "none";
+
+
+                        previewImage.src = "";
+
+                    },
+                    50
+                );
+
+            }
+        );
+
+
+        updateProgress();
+
+    </script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,2449 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contact Us | SDGP Barkot</title>
+
+    <style>
+
+        /* =========================
+           BASIC RESET
+        ========================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            color: #172033;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #eef7ff,
+                    #f8fbff,
+                    #e8f6ff
+                );
+
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+
+        /* =========================
+           NAVBAR
+        ========================= */
+
+        .navbar {
+
+            width: 100%;
+            min-height: 82px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 10px 45px;
+
+            position: sticky;
+            top: 0;
+
+            z-index: 1000;
+
+            background:
+                linear-gradient(
+                    110deg,
+                    #061a38,
+                    #073b67,
+                    #075985
+                );
+
+            box-shadow:
+                0 8px 30px rgba(0, 0, 0, 0.20);
+
+            backdrop-filter: blur(12px);
+        }
+
+
+        .logo-area {
+
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+
+        .logo-area img {
+
+            width: 58px;
+            height: 58px;
+
+            object-fit: cover;
+
+            border-radius: 50%;
+
+            background: white;
+
+            border: 2px solid white;
+
+            box-shadow:
+                0 0 0 4px rgba(56, 189, 248, 0.20),
+                0 6px 18px rgba(0, 0, 0, 0.30);
+        }
+
+
+        .college-name h2 {
+
+            color: white;
+
+            font-size: 21px;
+
+            letter-spacing: 0.6px;
+        }
+
+
+        .college-name p {
+
+            color: #cbeafe;
+
+            font-size: 11px;
+
+            line-height: 1.4;
+        }
+
+
+        .nav-links {
+
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+
+        .nav-links a {
+
+            position: relative;
+
+            color: #dbeafe;
+
+            font-size: 14px;
+
+            font-weight: bold;
+
+            padding: 12px 15px;
+
+            border-radius: 8px;
+
+            transition: 0.3s ease;
+        }
+
+
+        .nav-links a:hover {
+
+            color: white;
+
+            background:
+                rgba(56, 189, 248, 0.15);
+
+            transform: translateY(-2px);
+        }
+
+
+        .nav-links a::after {
+
+            content: "";
+
+            position: absolute;
+
+            left: 50%;
+            bottom: 5px;
+
+            width: 0;
+            height: 3px;
+
+            border-radius: 10px;
+
+            background: #38bdf8;
+
+            transform: translateX(-50%);
+
+            transition: 0.3s ease;
+        }
+
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+
+            width: 55%;
+        }
+
+
+        .nav-links a.active {
+
+            color: white;
+
+            background:
+                rgba(255,255,255,0.10);
+        }
+
+
+        /* =========================
+           HERO
+        ========================= */
+
+        .hero {
+
+            min-height: 420px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            text-align: center;
+
+            position: relative;
+
+            overflow: hidden;
+
+            color: white;
+
+            background:
+
+                linear-gradient(
+                    rgba(4, 25, 52, 0.78),
+                    rgba(3, 105, 161, 0.70)
+                ),
+
+                url("images/gallery2.jpg");
+
+            background-size: cover;
+
+            background-position: center;
+
+            background-attachment: fixed;
+        }
+
+
+        .hero-content {
+
+            position: relative;
+
+            z-index: 5;
+
+            max-width: 850px;
+
+            padding: 30px;
+        }
+
+
+        .hero-badge {
+
+            display: inline-block;
+
+            padding: 9px 20px;
+
+            margin-bottom: 18px;
+
+            border-radius: 30px;
+
+            color: #e0f2fe;
+
+            background:
+                rgba(255,255,255,0.12);
+
+            border:
+                1px solid
+                rgba(125,211,252,0.50);
+
+            backdrop-filter: blur(10px);
+
+            animation: fadeDown 1s ease;
+        }
+
+
+        .hero h1 {
+
+            font-size: 58px;
+
+            margin-bottom: 15px;
+
+            text-shadow:
+                0 8px 30px rgba(0,0,0,0.45);
+
+            animation: fadeUp 1s ease;
+        }
+
+
+        .hero h1 span {
+            color: #7dd3fc;
+        }
+
+
+        .hero p {
+
+            color: #e0f2fe;
+
+            font-size: 17px;
+
+            line-height: 1.8;
+
+            animation: fadeUp 1.3s ease;
+        }
+
+
+        @keyframes fadeUp {
+
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+
+        @keyframes fadeDown {
+
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+
+        /* =========================
+           FLOATING CIRCLES
+        ========================= */
+
+        .floating {
+
+            position: absolute;
+
+            border-radius: 50%;
+
+            background:
+                rgba(125,211,252,0.18);
+
+            border:
+                1px solid
+                rgba(255,255,255,0.20);
+
+            animation:
+                float 7s ease-in-out infinite;
+        }
+
+
+        .floating.one {
+
+            width: 190px;
+            height: 190px;
+
+            left: 4%;
+            top: 15%;
+        }
+
+
+        .floating.two {
+
+            width: 120px;
+            height: 120px;
+
+            right: 8%;
+            top: 20%;
+
+            animation-delay: 1s;
+        }
+
+
+        .floating.three {
+
+            width: 260px;
+            height: 260px;
+
+            right: -80px;
+            bottom: -130px;
+
+            animation-delay: 2s;
+        }
+
+
+        @keyframes float {
+
+            0%, 100% {
+                transform:
+                    translateY(0)
+                    rotate(0deg);
+            }
+
+            50% {
+                transform:
+                    translateY(-30px)
+                    rotate(180deg);
+            }
+        }
+
+
+        /* =========================
+           COMMON SECTION
+        ========================= */
+
+        .container {
+
+            width: 90%;
+            max-width: 1250px;
+
+            margin: auto;
+        }
+
+
+        .section {
+            padding: 75px 0;
+        }
+
+
+        .section-title {
+
+            text-align: center;
+
+            margin-bottom: 50px;
+        }
+
+
+        .section-title span {
+
+            display: inline-block;
+
+            color: #0369a1;
+
+            font-size: 13px;
+
+            font-weight: bold;
+
+            letter-spacing: 2px;
+
+            text-transform: uppercase;
+
+            margin-bottom: 10px;
+        }
+
+
+        .section-title h2 {
+
+            font-size: 38px;
+
+            color: #061a38;
+
+            margin-bottom: 12px;
+        }
+
+
+        .section-title p {
+
+            max-width: 700px;
+
+            margin: auto;
+
+            color: #64748b;
+
+            line-height: 1.7;
+        }
+
+
+        /* =========================
+           CONTACT CARDS
+        ========================= */
+
+        .contact-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 22px;
+        }
+
+
+        .contact-card {
+
+            position: relative;
+
+            padding: 30px 20px;
+
+            text-align: center;
+
+            border-radius: 20px;
+
+            background:
+                rgba(255,255,255,0.72);
+
+            border:
+                1px solid
+                rgba(255,255,255,0.90);
+
+            box-shadow:
+                0 15px 40px
+                rgba(3,105,161,0.12);
+
+            backdrop-filter: blur(12px);
+
+            transition: 0.4s ease;
+
+            transform-style: preserve-3d;
+
+            overflow: hidden;
+        }
+
+
+        .contact-card:hover {
+
+            transform:
+                translateY(-12px)
+                rotateX(3deg)
+                rotateY(-3deg);
+
+            box-shadow:
+                0 25px 55px
+                rgba(3,105,161,0.20);
+        }
+
+
+        .contact-icon {
+
+            width: 65px;
+            height: 65px;
+
+            margin: 0 auto 18px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 18px;
+
+            font-size: 28px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #e0f2fe,
+                    #bae6fd
+                );
+
+            box-shadow:
+                0 10px 25px
+                rgba(14,165,233,0.18);
+        }
+
+
+        .contact-card h3 {
+
+            color: #061a38;
+
+            font-size: 18px;
+
+            margin-bottom: 10px;
+        }
+
+
+        .contact-card p {
+
+            color: #64748b;
+
+            font-size: 13px;
+
+            line-height: 1.7;
+        }
+
+
+        .contact-card a {
+
+            color: #0369a1;
+
+            font-weight: bold;
+        }
+
+
+        /* =========================
+           LOCATION
+        ========================= */
+
+        .contact-area {
+
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap: 35px;
+
+            align-items: stretch;
+        }
+
+
+        .info-box {
+
+            padding: 35px;
+
+            border-radius: 22px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #061a38,
+                    #073b67,
+                    #075985
+                );
+
+            color: white;
+
+            box-shadow:
+                0 20px 50px
+                rgba(3,105,161,0.20);
+
+            position: relative;
+
+            overflow: hidden;
+        }
+
+
+        .info-box h3 {
+
+            font-size: 25px;
+
+            margin-bottom: 18px;
+        }
+
+
+        .info-box > p {
+
+            color: #cbeafe;
+
+            line-height: 1.8;
+
+            font-size: 14px;
+
+            margin-bottom: 25px;
+        }
+
+
+        .info-row {
+
+            display: flex;
+
+            gap: 15px;
+
+            align-items: flex-start;
+
+            padding: 15px 0;
+
+            border-bottom:
+                1px solid
+                rgba(255,255,255,0.12);
+        }
+
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+
+        .info-row-icon {
+
+            width: 40px;
+            height: 40px;
+
+            flex-shrink: 0;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 10px;
+
+            background:
+                rgba(56,189,248,0.15);
+        }
+
+
+        .info-row h4 {
+
+            font-size: 14px;
+
+            margin-bottom: 5px;
+        }
+
+
+        .info-row p {
+
+            color: #bae6fd;
+
+            font-size: 13px;
+
+            line-height: 1.6;
+        }
+
+
+        .map-box {
+
+            min-height: 450px;
+
+            border-radius: 22px;
+
+            overflow: hidden;
+
+            background: #dbeafe;
+
+            box-shadow:
+                0 20px 50px
+                rgba(3,105,161,0.15);
+
+            border: 5px solid white;
+        }
+
+
+        .map-box iframe {
+
+            width: 100%;
+
+            height: 100%;
+
+            min-height: 450px;
+
+            border: 0;
+        }
+
+
+        /* =========================
+           PRINCIPAL SECTION
+        ========================= */
+
+        .principal-section {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #e0f2fe,
+                    #f8fbff
+                );
+        }
+
+
+        .principal-card {
+
+            max-width: 1050px;
+
+            margin: auto;
+
+            display: grid;
+
+            grid-template-columns:
+                300px 1fr;
+
+            gap: 45px;
+
+            align-items: center;
+
+            padding: 40px;
+
+            border-radius: 28px;
+
+            background:
+                rgba(255,255,255,0.82);
+
+            border:
+                1px solid white;
+
+            box-shadow:
+                0 25px 65px
+                rgba(3,105,161,0.15);
+
+            backdrop-filter: blur(15px);
+
+            transition: 0.4s ease;
+        }
+
+
+        .principal-card:hover {
+
+            transform: translateY(-8px);
+
+            box-shadow:
+                0 30px 75px
+                rgba(3,105,161,0.22);
+        }
+
+
+        .principal-photo {
+
+            width: 250px;
+            height: 310px;
+
+            margin: auto;
+
+            padding: 8px;
+
+            border-radius: 25px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #0369a1,
+                    #38bdf8,
+                    #075985
+                );
+
+            box-shadow:
+                0 20px 40px
+                rgba(3,105,161,0.25);
+        }
+
+
+        .principal-photo img {
+
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+
+            border-radius: 19px;
+
+            background: white;
+        }
+
+
+        .principal-info h3 {
+
+            color: #061a38;
+
+            font-size: 32px;
+
+            margin-bottom: 5px;
+        }
+
+
+        .principal-info .designation {
+
+            display: inline-block;
+
+            color: white;
+
+            font-size: 13px;
+
+            font-weight: bold;
+
+            padding: 7px 14px;
+
+            margin: 8px 0 20px;
+
+            border-radius: 20px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #0369a1,
+                    #0284c7
+                );
+
+            box-shadow:
+                0 8px 20px
+                rgba(3,105,161,0.20);
+        }
+
+
+        .principal-info p {
+
+            color: #475569;
+
+            line-height: 1.85;
+
+            font-size: 14px;
+
+            margin-bottom: 15px;
+        }
+
+
+        .principal-role-box {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 12px;
+
+            margin: 22px 0;
+        }
+
+
+        .principal-role {
+
+            padding: 15px;
+
+            border-radius: 13px;
+
+            background:
+                #f0f9ff;
+
+            border:
+                1px solid #bae6fd;
+
+            transition: 0.3s ease;
+        }
+
+
+        .principal-role:hover {
+
+            transform: translateY(-4px);
+
+            background: #e0f2fe;
+        }
+
+
+        .principal-role strong {
+
+            display: block;
+
+            color: #075985;
+
+            font-size: 13px;
+
+            margin-bottom: 5px;
+        }
+
+
+        .principal-role span {
+
+            color: #64748b;
+
+            font-size: 11px;
+
+            line-height: 1.5;
+        }
+
+
+        .principal-quote {
+
+            padding: 18px 20px;
+
+            border-left:
+                4px solid #0284c7;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #eff9ff,
+                    #f8fcff
+                );
+
+            border-radius:
+                0 14px 14px 0;
+
+            color: #334155;
+
+            font-style: italic;
+
+            line-height: 1.7;
+        }
+
+
+        /* =========================
+           PROJECT GUIDANCE
+        ========================= */
+
+        .guidance-section {
+
+            background: white;
+        }
+
+
+        .guidance-box {
+
+            max-width: 1000px;
+
+            margin: auto;
+
+            padding: 35px;
+
+            border-radius: 25px;
+
+            display: grid;
+
+            grid-template-columns:
+                100px 1fr;
+
+            gap: 25px;
+
+            align-items: center;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #061a38,
+                    #075985
+                );
+
+            color: white;
+
+            box-shadow:
+                0 25px 60px
+                rgba(3,105,161,0.20);
+
+            transition: 0.4s ease;
+        }
+
+
+        .guidance-box:hover {
+
+            transform:
+                translateY(-7px)
+                scale(1.01);
+        }
+
+
+        .guidance-icon {
+
+            width: 90px;
+            height: 90px;
+
+            border-radius: 22px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            font-size: 42px;
+
+            background:
+                rgba(125,211,252,0.14);
+
+            border:
+                1px solid
+                rgba(125,211,252,0.30);
+
+            box-shadow:
+                0 0 30px
+                rgba(56,189,248,0.15);
+        }
+
+
+        .guidance-box h3 {
+
+            font-size: 25px;
+
+            margin-bottom: 10px;
+        }
+
+
+        .guidance-box h3 span {
+
+            color: #7dd3fc;
+        }
+
+
+        .guidance-box p {
+
+            color: #dbeafe;
+
+            font-size: 14px;
+
+            line-height: 1.8;
+        }
+
+
+        /* =========================
+           DEVELOPER SECTION
+        ========================= */
+
+        .developer-section {
+
+            position: relative;
+
+            overflow: hidden;
+
+            background:
+                linear-gradient(
+                    125deg,
+                    #04152f,
+                    #073b67,
+                    #0369a1
+                );
+
+            color: white;
+        }
+
+
+        .developer-card {
+
+            position: relative;
+
+            z-index: 2;
+
+            max-width: 950px;
+
+            margin: auto;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 40px;
+
+            padding: 40px;
+
+            border-radius: 28px;
+
+            background:
+                rgba(255,255,255,0.08);
+
+            border:
+                1px solid
+                rgba(255,255,255,0.18);
+
+            backdrop-filter: blur(15px);
+
+            box-shadow:
+                0 25px 60px
+                rgba(0,0,0,0.25);
+
+            transition: 0.4s ease;
+        }
+
+
+        .developer-card:hover {
+
+            transform:
+                translateY(-8px);
+        }
+
+
+        .developer-photo {
+
+            width: 185px;
+            height: 185px;
+
+            flex-shrink: 0;
+
+            padding: 6px;
+
+            border-radius: 50%;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #38bdf8,
+                    #bae6fd,
+                    #0284c7
+                );
+
+            box-shadow:
+                0 0 35px
+                rgba(56,189,248,0.30);
+        }
+
+
+        .developer-photo img {
+
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+
+            border-radius: 50%;
+
+            border:
+                4px solid #061a38;
+
+            background: white;
+        }
+
+
+        .developer-info .small-title {
+
+            color: #7dd3fc;
+
+            font-size: 12px;
+
+            letter-spacing: 2px;
+
+            font-weight: bold;
+
+            text-transform: uppercase;
+
+            margin-bottom: 8px;
+        }
+
+
+        .developer-info h2 {
+
+            font-size: 35px;
+
+            margin-bottom: 5px;
+        }
+
+
+        .developer-info h2 span {
+
+            color: #7dd3fc;
+        }
+
+
+        .developer-info .role {
+
+            color: #bae6fd;
+
+            font-size: 15px;
+
+            margin-bottom: 17px;
+        }
+
+
+        .developer-info p {
+
+            color: #dbeafe;
+
+            line-height: 1.8;
+
+            font-size: 14px;
+
+            margin-bottom: 18px;
+        }
+
+
+        .guided-badge {
+
+            display: inline-block;
+
+            padding: 9px 15px;
+
+            margin-bottom: 18px;
+
+            border-radius: 25px;
+
+            color: #e0f2fe;
+
+            background:
+                rgba(56,189,248,0.13);
+
+            border:
+                1px solid
+                rgba(125,211,252,0.30);
+
+            font-size: 12px;
+
+            font-weight: bold;
+        }
+
+
+        .tech-tags {
+
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 8px;
+        }
+
+
+        .tech-tags span {
+
+            padding: 7px 12px;
+
+            border-radius: 20px;
+
+            color: #e0f2fe;
+
+            font-size: 11px;
+
+            background:
+                rgba(56,189,248,0.12);
+
+            border:
+                1px solid
+                rgba(125,211,252,0.25);
+        }
+
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+
+            background:
+                #03152c;
+
+            color: white;
+
+            padding-top: 55px;
+        }
+
+
+        .footer-container {
+
+            width: 90%;
+
+            max-width: 1250px;
+
+            margin: auto;
+
+            display: grid;
+
+            grid-template-columns:
+                1.3fr 1fr 1.2fr 1fr;
+
+            gap: 40px;
+
+            padding-bottom: 45px;
+        }
+
+
+        .footer-box h3 {
+
+            display: inline-block;
+
+            font-size: 18px;
+
+            margin-bottom: 18px;
+
+            padding-bottom: 8px;
+
+            border-bottom:
+                2px solid #38bdf8;
+        }
+
+
+        .footer-box p {
+
+            color: #bfdbfe;
+
+            font-size: 13px;
+
+            line-height: 1.8;
+        }
+
+
+        .footer-box ul {
+
+            list-style: none;
+        }
+
+
+        .footer-box li {
+
+            margin-bottom: 10px;
+        }
+
+
+        .footer-box a {
+
+            color: #bfdbfe;
+
+            transition: 0.3s ease;
+        }
+
+
+        .footer-box a:hover {
+
+            color: #38bdf8;
+
+            padding-left: 5px;
+        }
+
+
+        .copyright {
+
+            text-align: center;
+
+            padding: 20px;
+
+            color: #93c5fd;
+
+            font-size: 12px;
+
+            border-top:
+                1px solid
+                rgba(255,255,255,0.10);
+        }
+
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 1000px) {
+
+            .navbar {
+
+                flex-direction: column;
+
+                gap: 15px;
+
+                padding: 15px;
+            }
+
+
+            .nav-links {
+
+                flex-wrap: wrap;
+
+                justify-content: center;
+            }
+
+
+            .contact-grid {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+
+            .footer-container {
+
+                grid-template-columns:
+                    1fr 1fr;
+            }
+
+        }
+
+
+        @media (max-width: 750px) {
+
+            .hero h1 {
+                font-size: 42px;
+            }
+
+
+            .contact-area {
+                grid-template-columns: 1fr;
+            }
+
+
+            .principal-card {
+
+                grid-template-columns: 1fr;
+
+                text-align: center;
+            }
+
+
+            .principal-role-box {
+                grid-template-columns: 1fr;
+            }
+
+
+            .guidance-box {
+
+                grid-template-columns: 1fr;
+
+                text-align: center;
+            }
+
+
+            .guidance-icon {
+                margin: auto;
+            }
+
+
+            .developer-card {
+
+                flex-direction: column;
+
+                text-align: center;
+            }
+
+
+            .tech-tags {
+
+                justify-content: center;
+            }
+
+        }
+
+
+        @media (max-width: 550px) {
+
+            .contact-grid {
+
+                grid-template-columns: 1fr;
+            }
+
+
+            .footer-container {
+
+                grid-template-columns: 1fr;
+            }
+
+
+            .hero h1 {
+                font-size: 34px;
+            }
+
+
+            .hero p {
+                font-size: 14px;
+            }
+
+
+            .developer-info h2 {
+                font-size: 28px;
+            }
+
+
+            .section-title h2 {
+                font-size: 30px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+         NAVBAR
+    ========================= -->
+
+    <nav class="navbar">
+
+        <div class="logo-area">
+
+            <img
+                src="images/logo.jpg"
+                alt="College Logo">
+
+            <div class="college-name">
+
+                <h2>
+                    SDGP BARKOT
+                </h2>
+
+                <p>
+                    Satyanand Dimri Uttarakhand Government<br>
+                    Institute of Polytechnic, Barkot, Uttarkashi
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="nav-links">
+
+            <a href="index.html">
+                Home
+            </a>
+
+            <a href="about.html">
+                About
+            </a>
+
+            <a href="courses.html">
+                Courses
+            </a>
+
+            <a href="gallery.html">
+                Gallery
+            </a>
+
+            <a href="admission.html">
+                Admission
+            </a>
+
+            <a href="contact.html" class="active">
+                Contact
+            </a>
+
+        </div>
+
+    </nav>
+
+
+
+    <!-- =========================
+         HERO
+    ========================= -->
+
+    <section class="hero">
+
+        <div class="floating one"></div>
+
+        <div class="floating two"></div>
+
+        <div class="floating three"></div>
+
+
+        <div class="hero-content">
+
+            <div class="hero-badge">
+                📞 Get In Touch With Us
+            </div>
+
+            <h1>
+                Contact
+                <span>Our College</span>
+            </h1>
+
+            <p>
+                Connect with Satyanand Dimri Uttarakhand
+                Government Institute of Polytechnic, Barkot
+                for admission, academics, projects and
+                other college related information.
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         CONTACT INFORMATION
+    ========================= -->
+
+    <section class="section">
+
+        <div class="container">
+
+            <div class="section-title">
+
+                <span>
+                    Contact Information
+                </span>
+
+                <h2>
+                    How Can We Help You?
+                </h2>
+
+                <p>
+                    Get in touch with the college through
+                    the following contact details.
+                </p>
+
+            </div>
+
+
+            <div class="contact-grid">
+
+
+                <div class="contact-card">
+
+                    <div class="contact-icon">
+                        📍
+                    </div>
+
+                    <h3>
+                        Address
+                    </h3>
+
+                    <p>
+                        Barkot, Uttarkashi,
+                        Uttarakhand, India
+                    </p>
+
+                </div>
+
+
+                <div class="contact-card">
+
+                    <div class="contact-icon">
+                        📞
+                    </div>
+
+                    <h3>
+                        Phone
+                    </h3>
+
+                    <p>
+                        <a href="tel:8171137187">
+                            8171137187
+                        </a>
+                    </p>
+
+                </div>
+
+
+                <div class="contact-card">
+
+                    <div class="contact-icon">
+                        ✉️
+                    </div>
+
+                    <h3>
+                        Email
+                    </h3>
+
+                    <p>
+                        <a href="mailto:gpbarkot@gmail.com">
+                            gpbarkot@gmail.com
+                        </a>
+                    </p>
+
+                </div>
+
+
+                <div class="contact-card">
+
+                    <div class="contact-icon">
+                        🎓
+                    </div>
+
+                    <h3>
+                        Admissions
+                    </h3>
+
+                    <p>
+                        Visit the admission page
+                        for admission related
+                        information.
+                    </p>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         LOCATION
+    ========================= -->
+
+    <section class="section">
+
+        <div class="container">
+
+            <div class="section-title">
+
+                <span>
+                    Find Us
+                </span>
+
+                <h2>
+                    College Location
+                </h2>
+
+            </div>
+
+
+            <div class="contact-area">
+
+
+                <div class="info-box">
+
+                    <h3>
+                        Satyanand Dimri Government
+                        Polytechnic, Barkot
+                    </h3>
+
+                    <p>
+                        Our institution provides a technically
+                        focused and structured learning
+                        environment for the overall development
+                        of students.
+                    </p>
+
+
+                    <div class="info-row">
+
+                        <div class="info-row-icon">
+                            📍
+                        </div>
+
+                        <div>
+
+                            <h4>
+                                Location
+                            </h4>
+
+                            <p>
+                                Barkot, Uttarkashi,
+                                Uttarakhand, India
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="info-row">
+
+                        <div class="info-row-icon">
+                            📞
+                        </div>
+
+                        <div>
+
+                            <h4>
+                                Contact
+                            </h4>
+
+                            <p>
+                                8171137187
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="info-row">
+
+                        <div class="info-row-icon">
+                            ✉️
+                        </div>
+
+                        <div>
+
+                            <h4>
+                                Email
+                            </h4>
+
+                            <p>
+                                gpbarkot@gmail.com
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="info-row">
+
+                        <div class="info-row-icon">
+                            🕐
+                        </div>
+
+                        <div>
+
+                            <h4>
+                                Office
+                            </h4>
+
+                            <p>
+                                Contact the college office
+                                for current working hours.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="map-box">
+
+                    <iframe
+                        src="https://www.google.com/maps?q=Barkot%20Uttarkashi%20Uttarakhand&output=embed"
+                        loading="lazy"
+                        allowfullscreen>
+                    </iframe>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         PRINCIPAL'S DESK
+    ========================= -->
+
+    <section class="section principal-section">
+
+        <div class="container">
+
+            <div class="section-title">
+
+                <span>
+                    College Administration
+                </span>
+
+                <h2>
+                    Principal's Desk
+                </h2>
+
+                <p>
+                    Leadership, guidance and administration
+                    for the academic and overall development
+                    of the institution.
+                </p>
+
+            </div>
+
+
+            <div class="principal-card">
+
+
+                <div class="principal-photo">
+
+                    <img
+                        src="images/pricipal.jpg"
+                        alt="Mr. Dhiraj Banwal - Principal">
+
+                </div>
+
+
+                <div class="principal-info">
+
+                    <h3>
+                        Mr. Dhiraj Banwal
+                    </h3>
+
+
+                    <div class="designation">
+                        Principal
+                    </div>
+
+
+                    <p>
+                        Mr. Dhiraj Banwal is the Principal of
+                        Satyanand Dimri Uttarakhand Government
+                        Institute of Polytechnic, Barkot,
+                        Uttarkashi.
+                    </p>
+
+
+                    <p>
+                        Under his leadership, the college focuses
+                        on maintaining a technically focused,
+                        disciplined and structured educational
+                        environment. The administration works
+                        towards providing students with proper
+                        academic guidance, practical exposure
+                        and opportunities for their overall
+                        development.
+                    </p>
+
+
+                    <p>
+                        The Principal plays an important role in
+                        the overall administration and functioning
+                        of the college, supporting academic
+                        activities, student development,
+                        discipline and institutional progress.
+                    </p>
+
+
+                    <div class="principal-role-box">
+
+
+                        <div class="principal-role">
+
+                            <strong>
+                                🎓 Academic Leadership
+                            </strong>
+
+                            <span>
+                                Supporting quality education,
+                                academic activities and student
+                                learning.
+                            </span>
+
+                        </div>
+
+
+                        <div class="principal-role">
+
+                            <strong>
+                                👨‍🎓 Student Guidance
+                            </strong>
+
+                            <span>
+                                Encouraging students towards
+                                professional and personal growth.
+                            </span>
+
+                        </div>
+
+
+                        <div class="principal-role">
+
+                            <strong>
+                                🏫 College Administration
+                            </strong>
+
+                            <span>
+                                Guiding the overall functioning,
+                                discipline and development of
+                                the institution.
+                            </span>
+
+                        </div>
+
+
+                        <div class="principal-role">
+
+                            <strong>
+                                💡 Project Guidance
+                            </strong>
+
+                            <span>
+                                Encouraging and supporting students
+                                in their academic projects and
+                                technical initiatives.
+                            </span>
+
+                        </div>
+
+
+                    </div>
+
+
+                    <div class="principal-quote">
+
+                        "Students are evolving not only as
+                        professional engineers and experts
+                        in their specialization, but also as
+                        excellent human beings."
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         PROJECT GUIDANCE
+    ========================= -->
+
+    <section class="section guidance-section">
+
+        <div class="container">
+
+            <div class="section-title">
+
+                <span>
+                    Project Support
+                </span>
+
+                <h2>
+                    Project Guidance & Support
+                </h2>
+
+            </div>
+
+
+            <div class="guidance-box">
+
+
+                <div class="guidance-icon">
+                    🎓
+                </div>
+
+
+                <div>
+
+                    <h3>
+                        Suggested & Guided by
+                        <span>
+                            Principal Sir
+                        </span>
+                    </h3>
+
+                    <p>
+                        This academic website project was developed
+                        by Saksham Rana, IT Final Year, as part of
+                        the college web development project. The
+                        project was undertaken with the valuable
+                        guidance, encouragement and suggestions of
+                        Principal Sir, Mr. Dhiraj Banwal.
+                    </p>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         DEVELOPER
+    ========================= -->
+
+    <section class="section developer-section">
+
+        <div class="container">
+
+            <div class="section-title">
+
+                <span style="color:#7dd3fc;">
+                    Website Development
+                </span>
+
+                <h2 style="color:white;">
+                    Meet the Developer
+                </h2>
+
+                <p style="color:#bfdbfe;">
+                    Academic web development project
+                    designed and developed for the college.
+                </p>
+
+            </div>
+
+
+            <div class="developer-card">
+
+
+                <div class="developer-photo">
+
+                    <img
+                        src="images/image.png"
+                        alt="Saksham Rana">
+
+                </div>
+
+
+                <div class="developer-info">
+
+                    <div class="small-title">
+                        Created & Developed By
+                    </div>
+
+
+                    <h2>
+                        Saksham
+                        <span>
+                            Rana
+                        </span>
+                    </h2>
+
+
+                    <div class="role">
+                        IT Final Year Student
+                    </div>
+
+
+                    <div class="guided-badge">
+                        🎓 Suggested & Guided by Principal Sir
+                    </div>
+
+
+                    <p>
+                        This college website has been designed
+                        and developed by Saksham Rana, IT Final
+                        Year student, as an academic web
+                        development project.
+                    </p>
+
+
+                    <p>
+                        The project focuses on creating a modern,
+                        responsive and user-friendly digital
+                        presence for the college with structured
+                        information, interactive pages, gallery,
+                        admission section and contact facilities.
+                    </p>
+
+
+                    <div class="tech-tags">
+
+                        <span>
+                            HTML5
+                        </span>
+
+                        <span>
+                            CSS3
+                        </span>
+
+                        <span>
+                            JavaScript
+                        </span>
+
+                        <span>
+                            Responsive Design
+                        </span>
+
+                        <span>
+                            UI/UX
+                        </span>
+
+                        <span>
+                            Web Development
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         FOOTER
+    ========================= -->
+
+    <footer>
+
+        <div class="footer-container">
+
+
+            <div class="footer-box">
+
+                <h3>
+                    SDGP Barkot
+                </h3>
+
+                <p>
+                    Satyanand Dimri Uttarakhand Government
+                    Institute of Polytechnic, Barkot,
+                    Uttarkashi, Uttarakhand.
+                </p>
+
+            </div>
+
+
+            <div class="footer-box">
+
+                <h3>
+                    Quick Links
+                </h3>
+
+                <ul>
+
+                    <li>
+                        <a href="index.html">
+                            Home
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="about.html">
+                            About
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="courses.html">
+                            Courses
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="gallery.html">
+                            Gallery
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="admission.html">
+                            Admission
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="contact.html">
+                            Contact
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <div class="footer-box">
+
+                <h3>
+                    Important Links
+                </h3>
+
+                <ul>
+
+                    <li>
+                        <a
+                            href="https://www.aicte-india.org/"
+                            target="_blank">
+                            AICTE
+                        </a>
+                    </li>
+
+                    <li>
+                        <a
+                            href="https://ubter.in/"
+                            target="_blank">
+                            UBTER
+                        </a>
+                    </li>
+
+                    <li>
+                        <a
+                            href="https://uk.gov.in/"
+                            target="_blank">
+                            Uttarakhand Government
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <div class="footer-box">
+
+                <h3>
+                    Project
+                </h3>
+
+                <p>
+                    Created & Developed by
+                    <strong>
+                        Saksham Rana
+                    </strong>
+                </p>
+
+                <p>
+                    IT Final Year
+                </p>
+
+                <p>
+                    Guided & Suggested by
+                    Principal Sir
+                </p>
+
+            </div>
+
+
+        </div>
+
+
+        <div class="copyright">
+
+            © 2026 SDGP Barkot |
+
+            Created & Developed by
+            <strong>
+                Saksham Rana
+            </strong>
+
+            | IT Final Year
+
+        </div>
+
+    </footer>
+
+
+
+    <!-- =========================
+         3D CARD JAVASCRIPT
+    ========================= -->
+
+    <script>
+
+        const cards = document.querySelectorAll(
+            ".contact-card, .principal-card, .guidance-box, .developer-card"
+        );
+
+
+        cards.forEach(card => {
+
+            card.addEventListener(
+                "mousemove",
+                function(e) {
+
+                    const rect =
+                        card.getBoundingClientRect();
+
+                    const x =
+                        e.clientX - rect.left;
+
+                    const y =
+                        e.clientY - rect.top;
+
+                    const centerX =
+                        rect.width / 2;
+
+                    const centerY =
+                        rect.height / 2;
+
+                    const rotateX =
+                        ((y - centerY) / centerY) * -2;
+
+                    const rotateY =
+                        ((x - centerX) / centerX) * 2;
+
+                    card.style.transform =
+                        `perspective(1000px)
+                         rotateX(${rotateX}deg)
+                         rotateY(${rotateY}deg)
+                         translateY(-8px)`;
+
+                }
+            );
+
+
+            card.addEventListener(
+                "mouseleave",
+                function() {
+
+                    card.style.transform = "";
+
+                }
+            );
+
+        });
+
+    </script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,1755 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>About Us | SDGP Barkot</title>
+
+
+    <style>
+
+        /* =========================================
+           RESET
+        ========================================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            color: #172033;
+            background: #ffffff;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+
+        /* =========================================
+           NAVBAR
+        ========================================= */
+
+        .navbar {
+            width: 100%;
+            min-height: 82px;
+
+            background:
+                linear-gradient(
+                    110deg,
+                    #071a3d,
+                    #0b2f6b,
+                    #075985
+                );
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 10px 45px;
+
+            position: sticky;
+            top: 0;
+
+            z-index: 1000;
+
+            box-shadow:
+                0 4px 20px rgba(0, 0, 0, 0.20);
+        }
+
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+
+        .logo-area img {
+            width: 58px;
+            height: 58px;
+
+            border-radius: 50%;
+
+            object-fit: cover;
+
+            background: white;
+
+            border: 2px solid white;
+
+            box-shadow:
+                0 0 0 3px rgba(56, 189, 248, 0.35);
+        }
+
+
+        .college-name h2 {
+            color: white;
+
+            font-size: 22px;
+
+            letter-spacing: 0.7px;
+
+            margin-bottom: 3px;
+        }
+
+
+        .college-name p {
+            color: #dbeafe;
+
+            font-size: 12px;
+
+            line-height: 1.35;
+        }
+
+
+        .nav-links {
+            display: flex;
+
+            align-items: center;
+
+            gap: 5px;
+        }
+
+
+        .nav-links a {
+            position: relative;
+
+            color: #e0f2fe;
+
+            font-size: 15px;
+
+            font-weight: bold;
+
+            padding: 12px 16px;
+
+            border-radius: 7px;
+
+            transition: 0.3s ease;
+        }
+
+
+        .nav-links a:hover {
+            color: white;
+
+            background:
+                rgba(56, 189, 248, 0.16);
+
+            transform: translateY(-2px);
+        }
+
+
+        .nav-links a::after {
+            content: "";
+
+            position: absolute;
+
+            left: 50%;
+
+            bottom: 5px;
+
+            width: 0;
+
+            height: 3px;
+
+            background: #38bdf8;
+
+            border-radius: 10px;
+
+            transform: translateX(-50%);
+
+            transition: 0.3s ease;
+        }
+
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 55%;
+        }
+
+
+        .nav-links a.active {
+            background:
+                rgba(255, 255, 255, 0.10);
+
+            color: white;
+        }
+
+
+        /* =========================================
+           PAGE HERO
+        ========================================= */
+
+        .page-hero {
+            min-height: 300px;
+
+            position: relative;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            text-align: center;
+
+            color: white;
+
+            background:
+                linear-gradient(
+                    rgba(4, 20, 47, 0.82),
+                    rgba(7, 63, 105, 0.82)
+                ),
+                url("images/gallery3.jpg");
+
+            background-size: cover;
+
+            background-position: center;
+        }
+
+
+        .page-hero-content {
+            position: relative;
+
+            z-index: 2;
+
+            padding: 30px;
+        }
+
+
+        .page-hero h1 {
+            font-size: 48px;
+
+            margin-bottom: 12px;
+        }
+
+
+        .page-hero h1 span {
+            color: #38bdf8;
+        }
+
+
+        .page-hero p {
+            color: #dbeafe;
+
+            font-size: 17px;
+        }
+
+
+        .breadcrumb {
+            margin-top: 18px;
+
+            font-size: 14px;
+
+            color: #bae6fd;
+        }
+
+
+        .breadcrumb a {
+            color: white;
+
+            font-weight: bold;
+        }
+
+
+        /* =========================================
+           COMMON SECTION
+        ========================================= */
+
+        .section {
+            padding: 70px 6%;
+        }
+
+
+        .section-title {
+            text-align: center;
+
+            font-size: 31px;
+
+            color: #0f2f63;
+
+            margin-bottom: 45px;
+        }
+
+
+        .section-title::after {
+            content: "";
+
+            display: block;
+
+            width: 55px;
+
+            height: 4px;
+
+            border-radius: 10px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #0284c7,
+                    #38bdf8
+                );
+
+            margin: 11px auto;
+        }
+
+
+        /* =========================================
+           COLLEGE INTRODUCTION
+        ========================================= */
+
+        .intro {
+            display: grid;
+
+            grid-template-columns: 1.1fr 0.9fr;
+
+            gap: 55px;
+
+            align-items: center;
+
+            max-width: 1200px;
+
+            margin: auto;
+        }
+
+
+        .intro-text h2 {
+            color: #0f2f63;
+
+            font-size: 30px;
+
+            margin-bottom: 18px;
+        }
+
+
+        .intro-text p {
+            color: #566274;
+
+            font-size: 16px;
+
+            line-height: 1.8;
+
+            margin-bottom: 15px;
+        }
+
+
+        .intro-image {
+            position: relative;
+        }
+
+
+        .intro-image img {
+            width: 100%;
+
+            height: 330px;
+
+            object-fit: cover;
+
+            border-radius: 13px;
+
+            box-shadow:
+                0 12px 30px
+                rgba(15,47,99,0.18);
+        }
+
+
+        .intro-image::after {
+            content: "";
+
+            position: absolute;
+
+            right: -12px;
+
+            bottom: -12px;
+
+            width: 90px;
+
+            height: 90px;
+
+            border-right:
+                5px solid #38bdf8;
+
+            border-bottom:
+                5px solid #38bdf8;
+
+            border-radius: 0 0 10px 0;
+
+            z-index: -1;
+        }
+
+
+        /* =========================================
+           COLLEGE INFORMATION
+        ========================================= */
+
+        .info-section {
+            background:
+                linear-gradient(
+                    180deg,
+                    #f0f9ff,
+                    #ffffff
+                );
+        }
+
+
+        .info-grid {
+            max-width: 1100px;
+
+            margin: auto;
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 22px;
+        }
+
+
+        .info-card {
+            background: white;
+
+            border: 1px solid #dbeafe;
+
+            border-radius: 11px;
+
+            padding: 25px;
+
+            text-align: center;
+
+            box-shadow:
+                0 5px 20px
+                rgba(15,47,99,0.06);
+
+            transition: 0.3s ease;
+        }
+
+
+        .info-card:hover {
+            transform: translateY(-7px);
+
+            border-color: #7dd3fc;
+
+            box-shadow:
+                0 12px 25px
+                rgba(15,47,99,0.12);
+        }
+
+
+        .info-icon {
+            font-size: 34px;
+
+            margin-bottom: 12px;
+        }
+
+
+        .info-card h3 {
+            color: #0f2f63;
+
+            font-size: 18px;
+
+            margin-bottom: 9px;
+        }
+
+
+        .info-card p {
+            color: #64748b;
+
+            font-size: 14px;
+
+            line-height: 1.5;
+        }
+
+
+        /* =========================================
+           PRINCIPAL DESK
+        ========================================= */
+
+        .principal-section {
+            background: white;
+        }
+
+
+        .principal-box {
+            max-width: 1150px;
+
+            margin: auto;
+
+            display: grid;
+
+            grid-template-columns: 320px 1fr;
+
+            gap: 50px;
+
+            align-items: center;
+
+            padding: 40px;
+
+            border-radius: 15px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #f0f9ff,
+                    #ffffff
+                );
+
+            border: 1px solid #dbeafe;
+
+            box-shadow:
+                0 10px 30px
+                rgba(15,47,99,0.08);
+        }
+
+
+        .principal-photo {
+            text-align: center;
+        }
+
+
+        .principal-photo img {
+            width: 250px;
+
+            height: 250px;
+
+            margin: auto;
+
+            object-fit: cover;
+
+            border-radius: 50%;
+
+            border:
+                6px solid white;
+
+            box-shadow:
+                0 0 0 4px #38bdf8,
+                0 12px 30px
+                rgba(15,47,99,0.18);
+        }
+
+
+        .principal-photo h3 {
+            color: #0f2f63;
+
+            font-size: 21px;
+
+            margin-top: 20px;
+
+            margin-bottom: 5px;
+        }
+
+
+        .principal-photo p {
+            color: #0284c7;
+
+            font-weight: bold;
+
+            font-size: 14px;
+        }
+
+
+        .principal-message {
+            position: relative;
+        }
+
+
+        .quote-mark {
+            font-size: 70px;
+
+            line-height: 40px;
+
+            color: #bae6fd;
+
+            font-family: Georgia, serif;
+        }
+
+
+        .principal-message h2 {
+            color: #0f2f63;
+
+            font-size: 27px;
+
+            margin: 5px 0 18px;
+        }
+
+
+        .principal-message p {
+            color: #566274;
+
+            font-size: 16px;
+
+            line-height: 1.85;
+
+            text-align: justify;
+        }
+
+
+        .principal-sign {
+            margin-top: 20px;
+
+            color: #0f2f63;
+
+            font-weight: bold;
+
+            font-size: 15px;
+        }
+
+
+        /* =========================================
+           VISION MISSION
+        ========================================= */
+
+        .vision-section {
+            background:
+                linear-gradient(
+                    180deg,
+                    #f0f9ff,
+                    #ffffff
+                );
+        }
+
+
+        .vision-grid {
+            max-width: 1100px;
+
+            margin: auto;
+
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 25px;
+        }
+
+
+        .vision-card {
+            padding: 32px;
+
+            background: white;
+
+            border-radius: 12px;
+
+            border: 1px solid #dbeafe;
+
+            box-shadow:
+                0 6px 20px
+                rgba(15,47,99,0.07);
+
+            transition: 0.3s ease;
+        }
+
+
+        .vision-card:hover {
+            transform: translateY(-6px);
+
+            box-shadow:
+                0 12px 28px
+                rgba(15,47,99,0.12);
+        }
+
+
+        .vision-card h3 {
+            color: #0f2f63;
+
+            font-size: 23px;
+
+            margin-bottom: 15px;
+        }
+
+
+        .vision-card h3 span {
+            color: #0284c7;
+        }
+
+
+        .vision-card p {
+            color: #5b6678;
+
+            line-height: 1.8;
+
+            font-size: 15px;
+        }
+
+
+        /* =========================================
+           DEPARTMENTS
+        ========================================= */
+
+        .department-grid {
+            max-width: 1050px;
+
+            margin: auto;
+
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 25px;
+        }
+
+
+        .department-card {
+            display: flex;
+
+            gap: 18px;
+
+            align-items: center;
+
+            padding: 25px;
+
+            background: white;
+
+            border-radius: 11px;
+
+            border: 1px solid #dbeafe;
+
+            box-shadow:
+                0 5px 18px
+                rgba(15,47,99,0.06);
+
+            transition: 0.3s ease;
+        }
+
+
+        .department-card:hover {
+            transform: translateY(-5px);
+
+            border-color: #7dd3fc;
+        }
+
+
+        .department-icon {
+            width: 58px;
+
+            height: 58px;
+
+            flex-shrink: 0;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 50%;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #0284c7,
+                    #38bdf8
+                );
+
+            color: white;
+
+            font-size: 25px;
+        }
+
+
+        .department-card h3 {
+            color: #0f2f63;
+
+            margin-bottom: 7px;
+        }
+
+
+        .department-card p {
+            color: #64748b;
+
+            font-size: 14px;
+
+            line-height: 1.5;
+        }
+
+
+        /* =========================================
+           FOOTER
+        ========================================= */
+
+        footer {
+            color: white;
+
+            background:
+                linear-gradient(
+                    120deg,
+                    #04142f,
+                    #071f4d,
+                    #063b5c
+                );
+
+            padding-top: 55px;
+        }
+
+
+        .footer-container {
+            width: 90%;
+
+            max-width: 1300px;
+
+            margin: auto;
+
+            display: grid;
+
+            grid-template-columns:
+                1.3fr 1fr 1.2fr 1fr;
+
+            gap: 40px;
+
+            padding-bottom: 45px;
+        }
+
+
+        .footer-box h3 {
+            display: inline-block;
+
+            color: white;
+
+            font-size: 18px;
+
+            margin-bottom: 18px;
+
+            padding-bottom: 8px;
+
+            border-bottom:
+                2px solid #38bdf8;
+        }
+
+
+        .footer-box p {
+            color: #bfdbfe;
+
+            font-size: 14px;
+
+            line-height: 1.8;
+        }
+
+
+        .footer-box ul {
+            list-style: none;
+        }
+
+
+        .footer-box li {
+            margin-bottom: 10px;
+        }
+
+
+        .footer-box a {
+            color: #bfdbfe;
+
+            transition: 0.3s ease;
+        }
+
+
+        .footer-box a:hover {
+            color: #38bdf8;
+
+            padding-left: 5px;
+        }
+
+
+        .contact-line {
+            margin-bottom: 10px;
+        }
+
+
+        .social-links {
+            display: flex;
+
+            gap: 10px;
+
+            margin-top: 15px;
+        }
+
+
+        .social-links a {
+            width: 38px;
+
+            height: 38px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 50%;
+
+            color: white;
+
+            background:
+                rgba(56,189,248,0.18);
+
+            border:
+                1px solid
+                rgba(125,211,252,0.35);
+
+            font-weight: bold;
+
+            transition: 0.3s ease;
+        }
+
+
+        .social-links a:hover {
+            background: #0ea5e9;
+
+            transform: translateY(-4px);
+        }
+
+
+        .copyright {
+            border-top:
+                1px solid
+                rgba(255,255,255,0.12);
+
+            text-align: center;
+
+            padding: 18px;
+
+            color: #93c5fd;
+
+            font-size: 13px;
+        }
+
+
+        /* =========================================
+           RESPONSIVE
+        ========================================= */
+
+        @media (max-width: 1100px) {
+
+            .navbar {
+                padding: 10px 25px;
+            }
+
+            .nav-links a {
+                padding: 10px 11px;
+            }
+
+            .footer-container {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+        }
+
+
+        @media (max-width: 800px) {
+
+            .navbar {
+                flex-direction: column;
+
+                gap: 15px;
+
+                padding: 15px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+
+                justify-content: center;
+            }
+
+            .page-hero h1 {
+                font-size: 38px;
+            }
+
+            .intro {
+                grid-template-columns: 1fr;
+            }
+
+            .principal-box {
+                grid-template-columns: 1fr;
+
+                text-align: center;
+
+                padding: 25px;
+            }
+
+            .principal-message p {
+                text-align: left;
+            }
+
+            .info-grid {
+                grid-template-columns:
+                    1fr 1fr;
+            }
+
+            .vision-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .department-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+
+        @media (max-width: 550px) {
+
+            .college-name h2 {
+                font-size: 18px;
+            }
+
+            .college-name p {
+                font-size: 10px;
+            }
+
+            .logo-area img {
+                width: 50px;
+
+                height: 50px;
+            }
+
+            .page-hero {
+                min-height: 250px;
+            }
+
+            .page-hero h1 {
+                font-size: 32px;
+            }
+
+            .section {
+                padding: 50px 5%;
+            }
+
+            .section-title {
+                font-size: 27px;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .principal-photo img {
+                width: 200px;
+
+                height: 200px;
+            }
+
+            .principal-message h2 {
+                font-size: 23px;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================================
+         NAVBAR
+    ========================================= -->
+
+    <header>
+
+        <nav class="navbar">
+
+
+            <div class="logo-area">
+
+                <img
+                    src="images/logo.jpg"
+                    alt="SDGP Barkot Logo"
+                >
+
+
+                <div class="college-name">
+
+                    <h2>
+                        SDGP BARKOT
+                    </h2>
+
+                    <p>
+                        Satyanand Dimri Uttarakhand Government<br>
+                        Institute of Polytechnic, Barkot, Uttarkashi
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="nav-links">
+
+                <a href="index.html">
+                    Home
+                </a>
+
+                <a
+                    href="about.html"
+                    class="active">
+                    About
+                </a>
+
+                <a href="courses.html">
+                    Courses
+                </a>
+
+                <a href="gallery.html">
+                    Gallery
+                </a>
+
+                <a href="admission.html">
+                    Admission
+                </a>
+
+                <a href="contact.html">
+                    Contact
+                </a>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+
+
+    <!-- =========================================
+         PAGE HERO
+    ========================================= -->
+
+    <section class="page-hero">
+
+        <div class="page-hero-content">
+
+            <h1>
+                About <span>Our College</span>
+            </h1>
+
+            <p>
+                Know more about SDGP Barkot
+                and our commitment to technical education.
+            </p>
+
+            <div class="breadcrumb">
+
+                <a href="index.html">
+                    Home
+                </a>
+
+                &nbsp; / &nbsp;
+
+                About Us
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================================
+         COLLEGE INTRODUCTION
+    ========================================= -->
+
+    <section class="section">
+
+        <div class="intro">
+
+
+            <div class="intro-text">
+
+                <h2>
+                    Satyanand Dimri Uttarakhand
+                    Government Institute of Polytechnic
+                </h2>
+
+
+                <p>
+                    Satyanand Dimri Uttarakhand Government
+                    Institute of Polytechnic, Barkot, Uttarkashi
+                    is a government technical education institute
+                    located in Barkot, Uttarkashi, Uttarakhand.
+                </p>
+
+
+                <p>
+                    The institute is focused on providing technical
+                    education and creating an environment that helps
+                    students develop practical knowledge, technical
+                    skills and professional abilities.
+                </p>
+
+
+                <p>
+                    Along with academic learning, the institute
+                    encourages the overall development of students
+                    so that they can confidently face professional
+                    opportunities and challenges.
+                </p>
+
+            </div>
+
+
+            <div class="intro-image">
+
+                <img
+                    src="images/gallery2.jpg"
+                    alt="SDGP Barkot Campus"
+                >
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================================
+         COLLEGE INFORMATION
+    ========================================= -->
+
+    <section class="section info-section">
+
+        <h2 class="section-title">
+            College Information
+        </h2>
+
+
+        <div class="info-grid">
+
+
+            <div class="info-card">
+
+                <div class="info-icon">
+                    🏫
+                </div>
+
+                <h3>
+                    Institute
+                </h3>
+
+                <p>
+                    Satyanand Dimri Uttarakhand Government
+                    Institute of Polytechnic, Barkot
+                </p>
+
+            </div>
+
+
+            <div class="info-card">
+
+                <div class="info-icon">
+                    📍
+                </div>
+
+                <h3>
+                    Location
+                </h3>
+
+                <p>
+                    Pounti, Barkot,
+                    Uttarkashi, Uttarakhand
+                </p>
+
+            </div>
+
+
+            <div class="info-card">
+
+                <div class="info-icon">
+                    🎓
+                </div>
+
+                <h3>
+                    Type
+                </h3>
+
+                <p>
+                    Government Polytechnic
+                    Institute
+                </p>
+
+            </div>
+
+
+            <div class="info-card">
+
+                <div class="info-icon">
+                    📚
+                </div>
+
+                <h3>
+                    Education
+                </h3>
+
+                <p>
+                    Diploma Level Technical
+                    Education
+                </p>
+
+            </div>
+
+
+            <div class="info-card">
+
+                <div class="info-icon">
+                    ⚙️
+                </div>
+
+                <h3>
+                    Technical Focus
+                </h3>
+
+                <p>
+                    Practical and technical
+                    skill development
+                </p>
+
+            </div>
+
+
+            <div class="info-card">
+
+                <div class="info-icon">
+                    🌱
+                </div>
+
+                <h3>
+                    Student Development
+                </h3>
+
+                <p>
+                    Academic, professional and
+                    overall development
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================================
+         PRINCIPAL DESK
+    ========================================= -->
+
+    <section class="section principal-section">
+
+        <h2 class="section-title">
+            Message From Principal Desk
+        </h2>
+
+
+        <div class="principal-box">
+
+
+            <!-- PRINCIPAL IMAGE -->
+
+            <div class="principal-photo">
+
+                <img
+                    src="images/pricipal.jpg"
+                    alt="Mr. Dhiraj Banwal - Principal"
+                >
+
+
+                <h3>
+                    Mr. Dhiraj Banwal
+                </h3>
+
+
+                <p>
+                    Principal
+                </p>
+
+            </div>
+
+
+
+            <!-- PRINCIPAL MESSAGE -->
+
+            <div class="principal-message">
+
+                <div class="quote-mark">
+                    “
+                </div>
+
+
+                <h2>
+                    Message From Principal Desk
+                </h2>
+
+
+                <p>
+                    Satyanand Dimri Uttarakhand Government
+                    Institute of Polytechnic Barkot Uttarkashi,
+                    is providing such an environment which is
+                    technically focused and is following a
+                    structured system of revising the curriculum,
+                    which not only helps students to pace up with
+                    the changing technical scenario but also helps
+                    in overall development of our students.
+                </p>
+
+
+                <p>
+                    Students of our college are evolving not only
+                    as professional engineers and expert in their
+                    specialization, but also as excellent human
+                    beings. I am fully confident that any
+                    organization that my students join will be
+                    proud of them.
+                </p>
+
+
+                <div class="principal-sign">
+                    — Mr. Dhiraj Banwal, Principal
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================================
+         VISION & MISSION
+    ========================================= -->
+
+    <section class="section vision-section">
+
+        <h2 class="section-title">
+            Vision & Mission
+        </h2>
+
+
+        <div class="vision-grid">
+
+
+            <div class="vision-card">
+
+                <h3>
+                    🎯 <span>Our Vision</span>
+                </h3>
+
+
+                <p>
+                    To provide an effective technical education
+                    environment that encourages students to develop
+                    professional knowledge, practical skills,
+                    confidence and responsible values for their
+                    future careers.
+                </p>
+
+            </div>
+
+
+            <div class="vision-card">
+
+                <h3>
+                    🚀 <span>Our Mission</span>
+                </h3>
+
+
+                <p>
+                    To support students through quality teaching,
+                    practical learning, technical exposure and
+                    continuous development so that they can meet
+                    the requirements of the changing technical
+                    and professional world.
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================================
+         DEPARTMENTS
+    ========================================= -->
+
+    <section class="section">
+
+        <h2 class="section-title">
+            Our Departments
+        </h2>
+
+
+        <div class="department-grid">
+
+
+            <div class="department-card">
+
+                <div class="department-icon">
+                    🏗️
+                </div>
+
+
+                <div>
+
+                    <h3>
+                        Civil Engineering
+                    </h3>
+
+
+                    <p>
+                        Technical education and practical
+                        learning related to civil engineering,
+                        construction and infrastructure.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="department-card">
+
+                <div class="department-icon">
+                    💻
+                </div>
+
+
+                <div>
+
+                    <h3>
+                        Information Technology
+                    </h3>
+
+
+                    <p>
+                        Technical education focused on computing,
+                        software, programming and information
+                        technology skills.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================================
+         FOOTER
+    ========================================= -->
+
+    <footer>
+
+
+        <div class="footer-container">
+
+
+            <div class="footer-box">
+
+                <h3>
+                    SDGP Barkot
+                </h3>
+
+
+                <p>
+                    Satyanand Dimri Uttarakhand Government
+                    Institute of Polytechnic, Barkot,
+                    Uttarkashi, Uttarakhand.
+                </p>
+
+            </div>
+
+
+
+            <div class="footer-box">
+
+                <h3>
+                    Quick Links
+                </h3>
+
+
+                <ul>
+
+                    <li>
+                        <a href="index.html">
+                            Home
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="about.html">
+                            About
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="courses.html">
+                            Courses
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="gallery.html">
+                            Gallery
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="admission.html">
+                            Admission
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="contact.html">
+                            Contact
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+
+            <div class="footer-box">
+
+                <h3>
+                    Important Links
+                </h3>
+
+
+                <ul>
+
+                    <li>
+                        <a
+                            href="https://www.aicte-india.org/"
+                            target="_blank">
+                            AICTE
+                        </a>
+                    </li>
+
+
+                    <li>
+                        <a
+                            href="https://ubter.in/"
+                            target="_blank">
+                            UBTER
+                        </a>
+                    </li>
+
+
+                    <li>
+                        <a
+                            href="https://uk.gov.in/"
+                            target="_blank">
+                            Government of Uttarakhand
+                        </a>
+                    </li>
+
+
+                    <li>
+                        <a
+                            href="https://scholarships.gov.in/"
+                            target="_blank">
+                            Scholarship Portal
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+
+            <div class="footer-box">
+
+                <h3>
+                    Contact Us
+                </h3>
+
+
+                <p class="contact-line">
+                    📍 Pounti, Barkot,<br>
+                    Uttarkashi, Uttarakhand - 249141
+                </p>
+
+
+                <p class="contact-line">
+                    📞 8171137187
+                </p>
+
+
+                <p class="contact-line">
+                    ✉ gpbarkot@gmail.com
+                </p>
+
+
+                <div class="social-links">
+
+                    <a href="#">
+                        f
+                    </a>
+
+                    <a href="#">
+                        i
+                    </a>
+
+                    <a href="#">
+                        ▶
+                    </a>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+
+        <div class="copyright">
+
+            © 2026 SDGP Barkot.
+            All Rights Reserved.
+
+        </div>
+
+
+    </footer>
+
+
+</body>
+
+</html>

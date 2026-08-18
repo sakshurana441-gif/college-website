@@ -1,0 +1,2373 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SDGP Barkot | Government Polytechnic</title>
+
+
+    <style>
+
+        /* =========================================
+           RESET
+        ========================================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            color: #172033;
+            background: #ffffff;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+
+        /* =========================================
+           NAVBAR
+        ========================================= */
+
+        .navbar {
+            width: 100%;
+            min-height: 82px;
+
+            background:
+                linear-gradient(
+                    110deg,
+                    #071a3d,
+                    #0b2f6b,
+                    #075985
+                );
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 10px 45px;
+
+            position: sticky;
+            top: 0;
+
+            z-index: 1000;
+
+            box-shadow:
+                0 4px 20px rgba(0, 0, 0, 0.20);
+        }
+
+
+        /* LOGO AREA */
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+
+        .logo-area img {
+            width: 58px;
+            height: 58px;
+
+            border-radius: 50%;
+
+            object-fit: cover;
+
+            background: white;
+
+            border: 2px solid #ffffff;
+
+            box-shadow:
+                0 0 0 3px rgba(56, 189, 248, 0.35),
+                0 4px 12px rgba(0, 0, 0, 0.25);
+        }
+
+
+        .college-name h2 {
+            color: #ffffff;
+
+            font-size: 22px;
+
+            letter-spacing: 0.7px;
+
+            margin-bottom: 3px;
+        }
+
+
+        .college-name p {
+            color: #dbeafe;
+
+            font-size: 12px;
+
+            line-height: 1.35;
+        }
+
+
+        /* NAV LINKS */
+
+        .nav-links {
+            display: flex;
+
+            align-items: center;
+
+            gap: 5px;
+        }
+
+
+        .nav-links a {
+            position: relative;
+
+            color: #e0f2fe;
+
+            font-size: 15px;
+
+            font-weight: bold;
+
+            padding: 12px 16px;
+
+            border-radius: 7px;
+
+            transition: 0.3s ease;
+        }
+
+
+        .nav-links a:hover {
+            color: #ffffff;
+
+            background:
+                rgba(56, 189, 248, 0.16);
+
+            transform: translateY(-2px);
+        }
+
+
+        .nav-links a::after {
+            content: "";
+
+            position: absolute;
+
+            left: 50%;
+
+            bottom: 5px;
+
+            width: 0;
+
+            height: 3px;
+
+            background: #38bdf8;
+
+            border-radius: 10px;
+
+            transform: translateX(-50%);
+
+            transition: 0.3s ease;
+        }
+
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 55%;
+        }
+
+
+        .nav-links a.active {
+            background:
+                rgba(255, 255, 255, 0.10);
+
+            color: #ffffff;
+        }
+
+
+
+        /* =========================================
+           HERO SLIDER
+        ========================================= */
+
+        .hero {
+            width: 100%;
+
+            height: 555px;
+
+            position: relative;
+
+            overflow: hidden;
+
+            background: #071a3d;
+        }
+
+
+        .slide {
+            position: absolute;
+
+            inset: 0;
+
+            width: 100%;
+
+            height: 100%;
+
+            opacity: 0;
+
+            background-size: cover;
+
+            background-position: center;
+
+            transition:
+                opacity 1.1s ease-in-out;
+        }
+
+
+        .slide.active {
+            opacity: 1;
+
+            animation: heroZoom 5s ease-in-out;
+        }
+
+
+        @keyframes heroZoom {
+
+            from {
+                transform: scale(1);
+            }
+
+            to {
+                transform: scale(1.06);
+            }
+
+        }
+
+
+        /* HERO OVERLAY */
+
+        .slide::before {
+            content: "";
+
+            position: absolute;
+
+            inset: 0;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(4, 18, 48, 0.92),
+                    rgba(7, 42, 90, 0.65),
+                    rgba(7, 42, 90, 0.18)
+                );
+        }
+
+
+        .slide::after {
+            content: "";
+
+            position: absolute;
+
+            width: 420px;
+
+            height: 420px;
+
+            right: -100px;
+
+            bottom: -180px;
+
+            background:
+                rgba(56, 189, 248, 0.25);
+
+            border-radius: 50%;
+
+            filter: blur(60px);
+        }
+
+
+
+        /* =========================================
+           HERO CONTENT
+        ========================================= */
+
+        .hero-content {
+            position: absolute;
+
+            top: 50%;
+
+            left: 7%;
+
+            transform: translateY(-50%);
+
+            max-width: 620px;
+
+            color: white;
+
+            z-index: 5;
+        }
+
+
+        .hero-content .welcome {
+            display: inline-block;
+
+            color: #7dd3fc;
+
+            font-size: 18px;
+
+            font-weight: bold;
+
+            letter-spacing: 2px;
+
+            text-transform: uppercase;
+
+            margin-bottom: 8px;
+        }
+
+
+        .hero-content h1 {
+            font-size: 62px;
+
+            line-height: 1.05;
+
+            letter-spacing: 1px;
+
+            margin-bottom: 12px;
+        }
+
+
+        .hero-content h1 span {
+            color: #38bdf8;
+        }
+
+
+        .hero-content h3 {
+            font-size: 24px;
+
+            color: #bae6fd;
+
+            margin-bottom: 20px;
+        }
+
+
+        .hero-content p {
+            font-size: 17px;
+
+            line-height: 1.7;
+
+            color: #e0f2fe;
+
+            margin-bottom: 28px;
+        }
+
+
+        .hero-btn {
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 9px;
+
+            padding: 13px 24px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #0284c7,
+                    #0ea5e9
+                );
+
+            color: white;
+
+            border: 1px solid
+                rgba(255,255,255,0.5);
+
+            border-radius: 7px;
+
+            font-weight: bold;
+
+            box-shadow:
+                0 8px 20px
+                rgba(2, 132, 199, 0.30);
+
+            transition: 0.3s ease;
+        }
+
+
+        .hero-btn:hover {
+            transform: translateY(-3px);
+
+            box-shadow:
+                0 12px 28px
+                rgba(14, 165, 233, 0.40);
+        }
+
+
+
+        /* =========================================
+           SLIDER BUTTONS
+        ========================================= */
+
+        .slider-btn {
+            position: absolute;
+
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            width: 46px;
+
+            height: 58px;
+
+            border: 1px solid
+                rgba(255,255,255,0.35);
+
+            background:
+                rgba(4, 18, 48, 0.55);
+
+            color: white;
+
+            font-size: 28px;
+
+            cursor: pointer;
+
+            z-index: 10;
+
+            transition: 0.3s ease;
+
+            backdrop-filter: blur(5px);
+        }
+
+
+        .slider-btn:hover {
+            background: #0284c7;
+
+            border-color: #7dd3fc;
+        }
+
+
+        .prev {
+            left: 18px;
+        }
+
+
+        .next {
+            right: 18px;
+        }
+
+
+
+        /* =========================================
+           SLIDER DOTS
+        ========================================= */
+
+        .dots {
+            position: absolute;
+
+            bottom: 22px;
+
+            left: 50%;
+
+            transform: translateX(-50%);
+
+            display: flex;
+
+            gap: 7px;
+
+            z-index: 10;
+
+            flex-wrap: wrap;
+
+            justify-content: center;
+
+            max-width: 90%;
+        }
+
+
+        .dot {
+            width: 11px;
+
+            height: 11px;
+
+            border-radius: 50%;
+
+            border: 2px solid white;
+
+            background: transparent;
+
+            cursor: pointer;
+
+            transition: 0.3s ease;
+        }
+
+
+        .dot.active {
+            width: 28px;
+
+            border-radius: 10px;
+
+            background: #38bdf8;
+
+            border-color: #38bdf8;
+        }
+
+
+
+        /* =========================================
+           FEATURE BAR
+        ========================================= */
+
+        .features {
+            padding: 25px 5%;
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(5, 1fr);
+
+            gap: 15px;
+
+            background:
+                linear-gradient(
+                    110deg,
+                    #071a3d,
+                    #0b2f6b
+                );
+        }
+
+
+        .feature-card {
+            display: flex;
+
+            align-items: center;
+
+            gap: 13px;
+
+            min-height: 105px;
+
+            padding: 16px;
+
+            border:
+                1px solid
+                rgba(125,211,252,0.22);
+
+            border-radius: 9px;
+
+            background:
+                rgba(255,255,255,0.055);
+
+            transition: 0.3s ease;
+        }
+
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+
+            background:
+                rgba(14,165,233,0.14);
+
+            border-color: #38bdf8;
+
+            box-shadow:
+                0 8px 22px
+                rgba(0,0,0,0.18);
+        }
+
+
+        .feature-icon {
+            width: 48px;
+
+            height: 48px;
+
+            flex-shrink: 0;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 50%;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #0ea5e9,
+                    #38bdf8
+                );
+
+            font-size: 22px;
+        }
+
+
+        .feature-card h3 {
+            color: white;
+
+            font-size: 14px;
+
+            margin-bottom: 5px;
+        }
+
+
+        .feature-card p {
+            color: #bfdbfe;
+
+            font-size: 11px;
+
+            line-height: 1.4;
+        }
+
+
+
+        /* =========================================
+           COMMON SECTIONS
+        ========================================= */
+
+        section:not(.hero):not(.features) {
+            padding: 70px 6%;
+        }
+
+
+        .section-title {
+            text-align: center;
+
+            font-size: 31px;
+
+            color: #0f2f63;
+
+            margin-bottom: 45px;
+        }
+
+
+        .section-title::after {
+            content: "";
+
+            display: block;
+
+            width: 55px;
+
+            height: 4px;
+
+            border-radius: 10px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #0284c7,
+                    #38bdf8
+                );
+
+            margin: 11px auto;
+        }
+
+
+
+        /* =========================================
+           ABOUT SECTION
+        ========================================= */
+
+        .about {
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap: 55px;
+
+            align-items: center;
+        }
+
+
+        .about-image {
+            position: relative;
+        }
+
+
+        .about-image img {
+            width: 100%;
+
+            height: 320px;
+
+            object-fit: cover;
+
+            border-radius: 12px;
+
+            box-shadow:
+                0 12px 30px
+                rgba(15,47,99,0.18);
+        }
+
+
+        .about-image::after {
+            content: "";
+
+            position: absolute;
+
+            width: 90px;
+
+            height: 90px;
+
+            right: -12px;
+
+            bottom: -12px;
+
+            border-right:
+                5px solid #38bdf8;
+
+            border-bottom:
+                5px solid #38bdf8;
+
+            border-radius:
+                0 0 10px 0;
+
+            z-index: -1;
+        }
+
+
+        .about-text h2 {
+            color: #0f2f63;
+
+            font-size: 28px;
+
+            margin-bottom: 18px;
+        }
+
+
+        .about-text p {
+            color: #566274;
+
+            font-size: 16px;
+
+            line-height: 1.8;
+
+            margin-bottom: 16px;
+        }
+
+
+        .read-btn {
+            display: inline-block;
+
+            padding: 11px 23px;
+
+            margin-top: 8px;
+
+            color: white;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #0369a1,
+                    #0284c7
+                );
+
+            border-radius: 6px;
+
+            font-weight: bold;
+
+            transition: 0.3s ease;
+        }
+
+
+        .read-btn:hover {
+            transform: translateY(-3px);
+
+            box-shadow:
+                0 8px 18px
+                rgba(2,132,199,0.25);
+        }
+
+
+
+        /* =========================================
+           COURSES
+        ========================================= */
+
+        .courses {
+            background:
+                linear-gradient(
+                    180deg,
+                    #f0f9ff,
+                    #ffffff
+                );
+        }
+
+
+        .course-container {
+            max-width: 950px;
+
+            margin: auto;
+
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap: 25px;
+        }
+
+
+        .course-card {
+            position: relative;
+
+            overflow: hidden;
+
+            padding: 32px;
+
+            text-align: center;
+
+            background: white;
+
+            border: 1px solid #dbeafe;
+
+            border-radius: 12px;
+
+            box-shadow:
+                0 5px 20px
+                rgba(15,47,99,0.07);
+
+            transition: 0.35s ease;
+        }
+
+
+        .course-card::before {
+            content: "";
+
+            position: absolute;
+
+            top: 0;
+
+            left: 0;
+
+            width: 100%;
+
+            height: 4px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #0284c7,
+                    #38bdf8
+                );
+        }
+
+
+        .course-card:hover {
+            transform: translateY(-8px);
+
+            border-color: #7dd3fc;
+
+            box-shadow:
+                0 15px 30px
+                rgba(15,47,99,0.13);
+        }
+
+
+        .course-icon {
+            font-size: 44px;
+
+            margin-bottom: 14px;
+        }
+
+
+        .course-card h3 {
+            color: #0f2f63;
+
+            font-size: 20px;
+
+            margin-bottom: 15px;
+        }
+
+
+        .course-card p {
+            color: #596579;
+
+            margin: 7px 0;
+        }
+
+
+        .course-btn {
+            display: inline-block;
+
+            margin-top: 15px;
+
+            padding: 10px 20px;
+
+            color: white;
+
+            background: #0b4f8a;
+
+            border-radius: 6px;
+
+            transition: 0.3s ease;
+        }
+
+
+        .course-btn:hover {
+            background: #0284c7;
+
+            transform: translateY(-2px);
+        }
+
+
+
+        /* =========================================
+           CAMPUS VIDEO
+        ========================================= */
+
+        .video-section {
+            text-align: center;
+
+            background: white;
+        }
+
+
+        .youtube-card {
+            position: relative;
+
+            width: 90%;
+
+            max-width: 850px;
+
+            height: 480px;
+
+            margin: auto;
+
+            overflow: hidden;
+
+            border-radius: 15px;
+
+            background: #071a3d;
+
+            box-shadow:
+                0 12px 35px
+                rgba(15, 47, 99, 0.20);
+        }
+
+
+        .youtube-card img {
+            width: 100%;
+
+            height: 100%;
+
+            object-fit: cover;
+
+            transition: 0.5s ease;
+        }
+
+
+        .youtube-card:hover img {
+            transform: scale(1.05);
+        }
+
+
+        .youtube-overlay {
+            position: absolute;
+
+            inset: 0;
+
+            display: flex;
+
+            flex-direction: column;
+
+            align-items: center;
+
+            justify-content: center;
+
+            color: white;
+
+            background:
+                linear-gradient(
+                    rgba(4, 20, 47, 0.30),
+                    rgba(4, 20, 47, 0.86)
+                );
+
+            padding: 20px;
+        }
+
+
+        .youtube-play {
+            width: 75px;
+
+            height: 75px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            background: #ff0000;
+
+            color: white;
+
+            border-radius: 50%;
+
+            font-size: 30px;
+
+            padding-left: 5px;
+
+            margin-bottom: 20px;
+
+            box-shadow:
+                0 8px 25px
+                rgba(0, 0, 0, 0.35);
+
+            transition: 0.3s ease;
+        }
+
+
+        .youtube-play:hover {
+            transform: scale(1.12);
+
+            background: #e60000;
+        }
+
+
+        .youtube-overlay h3 {
+            font-size: 28px;
+
+            margin-bottom: 8px;
+
+            text-align: center;
+        }
+
+
+        .youtube-overlay p {
+            color: #dbeafe;
+
+            font-size: 15px;
+
+            margin-bottom: 20px;
+
+            text-align: center;
+        }
+
+
+        .youtube-button {
+            padding: 12px 25px;
+
+            background: #ff0000;
+
+            color: white;
+
+            border-radius: 6px;
+
+            font-weight: bold;
+
+            transition: 0.3s ease;
+        }
+
+
+        .youtube-button:hover {
+            background: #cc0000;
+
+            transform: translateY(-3px);
+        }
+
+
+
+        /* =========================================
+           FOOTER
+        ========================================= */
+
+        footer {
+            color: white;
+
+            background:
+                linear-gradient(
+                    120deg,
+                    #04142f,
+                    #071f4d,
+                    #063b5c
+                );
+
+            padding-top: 55px;
+        }
+
+
+        .footer-container {
+            width: 90%;
+
+            max-width: 1300px;
+
+            margin: auto;
+
+            display: grid;
+
+            grid-template-columns:
+                1.3fr 1fr 1.2fr 1fr;
+
+            gap: 40px;
+
+            padding-bottom: 45px;
+        }
+
+
+        .footer-box h3 {
+            display: inline-block;
+
+            color: white;
+
+            font-size: 18px;
+
+            margin-bottom: 18px;
+
+            padding-bottom: 8px;
+
+            border-bottom:
+                2px solid #38bdf8;
+        }
+
+
+        .footer-box p {
+            color: #bfdbfe;
+
+            font-size: 14px;
+
+            line-height: 1.8;
+        }
+
+
+        .footer-box ul {
+            list-style: none;
+        }
+
+
+        .footer-box li {
+            margin-bottom: 10px;
+        }
+
+
+        .footer-box a {
+            color: #bfdbfe;
+
+            transition: 0.3s ease;
+        }
+
+
+        .footer-box a:hover {
+            color: #38bdf8;
+
+            padding-left: 5px;
+        }
+
+
+        .contact-line {
+            margin-bottom: 10px;
+        }
+
+
+        /* SOCIAL LINKS */
+
+        .social-links {
+            display: flex;
+
+            gap: 10px;
+
+            margin-top: 15px;
+        }
+
+
+        .social-links a {
+            width: 38px;
+
+            height: 38px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 50%;
+
+            color: white;
+
+            background:
+                rgba(56,189,248,0.18);
+
+            border:
+                1px solid
+                rgba(125,211,252,0.35);
+
+            font-weight: bold;
+
+            transition: 0.3s ease;
+        }
+
+
+        .social-links a:hover {
+            background: #0ea5e9;
+
+            transform: translateY(-4px);
+        }
+
+
+        /* COPYRIGHT */
+
+        .copyright {
+            border-top:
+                1px solid
+                rgba(255,255,255,0.12);
+
+            text-align: center;
+
+            padding: 18px;
+
+            color: #93c5fd;
+
+            font-size: 13px;
+        }
+
+
+
+        /* =========================================
+           RESPONSIVE DESIGN
+        ========================================= */
+
+        @media (max-width: 1100px) {
+
+            .navbar {
+                padding: 10px 25px;
+            }
+
+            .nav-links a {
+                padding: 10px 11px;
+            }
+
+            .features {
+                grid-template-columns:
+                    repeat(3, 1fr);
+            }
+
+            .footer-container {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+        }
+
+
+        @media (max-width: 750px) {
+
+            .navbar {
+                flex-direction: column;
+
+                gap: 15px;
+
+                padding: 15px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+
+                justify-content: center;
+            }
+
+            .hero {
+                height: 540px;
+            }
+
+            .hero-content {
+                left: 8%;
+
+                right: 8%;
+            }
+
+            .hero-content h1 {
+                font-size: 42px;
+            }
+
+            .hero-content h3 {
+                font-size: 19px;
+            }
+
+            .hero-content p {
+                font-size: 15px;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .about {
+                grid-template-columns: 1fr;
+            }
+
+            .course-container {
+                grid-template-columns: 1fr;
+            }
+
+            .youtube-card {
+                width: 100%;
+
+                height: 380px;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+
+        @media (max-width: 450px) {
+
+            .college-name h2 {
+                font-size: 18px;
+            }
+
+            .college-name p {
+                font-size: 10px;
+            }
+
+            .logo-area img {
+                width: 50px;
+
+                height: 50px;
+            }
+
+            .hero-content h1 {
+                font-size: 34px;
+            }
+
+            .slider-btn {
+                width: 35px;
+
+                height: 45px;
+
+                font-size: 22px;
+            }
+
+            .youtube-card {
+                height: 330px;
+            }
+
+            .youtube-overlay h3 {
+                font-size: 21px;
+            }
+
+            .youtube-overlay p {
+                font-size: 13px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================================
+         NAVBAR
+    ========================================= -->
+
+    <header>
+
+        <nav class="navbar">
+
+
+            <!-- LOGO -->
+
+            <div class="logo-area">
+
+                <img
+                    src="images/logo.jpg"
+                    alt="SDGP Barkot Logo"
+                >
+
+
+                <div class="college-name">
+
+                    <h2>
+                        SDGP BARKOT
+                    </h2>
+
+                    <p>
+                        Satyanand Dimri Uttarakhand Government<br>
+                        Institute of Polytechnic, Barkot, Uttarkashi
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- NAVIGATION -->
+
+            <div class="nav-links">
+
+                <a
+                    href="index.html"
+                    class="active">
+                    Home
+                </a>
+
+                <a href="about.html">
+                    About
+                </a>
+
+                <a href="courses.html">
+                    Courses
+                </a>
+
+                <a href="gallery.html">
+                    Gallery
+                </a>
+
+                <a href="contact.html">
+                    Contact
+                </a>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+
+
+    <!-- =========================================
+         MAIN
+    ========================================= -->
+
+    <main>
+
+
+        <!-- =========================================
+             HERO SLIDER - 10 IMAGES
+        ========================================= -->
+
+        <section class="hero">
+
+
+            <!-- IMAGE 1 -->
+
+            <div
+                class="slide active"
+                style="
+                    background-image:
+                    url('images/gallery1.jpg');
+                ">
+            </div>
+
+
+            <!-- IMAGE 2 -->
+
+            <div
+                class="slide"
+                style="
+                    background-image:
+                    url('images/gallery2.jpg');
+                ">
+            </div>
+
+
+            <!-- IMAGE 3 -->
+
+            <div
+                class="slide"
+                style="
+                    background-image:
+                    url('images/gallery3.jpg');
+                ">
+            </div>
+
+
+            <!-- IMAGE 4 -->
+
+            <div
+                class="slide"
+                style="
+                    background-image:
+                    url('images/gallery4.jpg');
+                ">
+            </div>
+
+
+            <!-- IMAGE 5 -->
+
+            <div
+                class="slide"
+                style="
+                    background-image:
+                    url('images/gallery5.jpg');
+                ">
+            </div>
+
+
+            <!-- IMAGE 6 -->
+
+            <div
+                class="slide"
+                style="
+                    background-image:
+                    url('images/gallery6.jpg');
+                ">
+            </div>
+
+
+            <!-- IMAGE 7 -->
+
+            <div
+                class="slide"
+                style="
+                    background-image:
+                    url('images/gallery7.jpg');
+                ">
+            </div>
+
+
+            <!-- IMAGE 8 -->
+
+            <div
+                class="slide"
+                style="
+                    background-image:
+                    url('images/gallery8.jpg');
+                ">
+            </div>
+
+
+            <!-- IMAGE 9 -->
+
+            <div
+                class="slide"
+                style="
+                    background-image:
+                    url('images/gallery9.jpg');
+                ">
+            </div>
+
+
+            <!-- IMAGE 10 -->
+
+            <div
+                class="slide"
+                style="
+                    background-image:
+                    url('images/image.png');
+                ">
+            </div>
+
+
+
+            <!-- HERO CONTENT -->
+
+            <div class="hero-content">
+
+                <span class="welcome">
+                    Welcome to
+                </span>
+
+
+                <h1>
+                    SDGP <span>BARKOT</span>
+                </h1>
+
+
+                <h3>
+                    Government Polytechnic, Barkot
+                </h3>
+
+
+                <p>
+                    Empowering students with quality technical
+                    education, practical knowledge and professional
+                    skills for a brighter future.
+                </p>
+
+
+                <a
+                    href="about.html"
+                    class="hero-btn">
+
+                    Explore College →
+
+                </a>
+
+            </div>
+
+
+
+            <!-- PREVIOUS -->
+
+            <button
+                class="slider-btn prev"
+                onclick="changeSlide(-1)"
+                aria-label="Previous Image">
+
+                &#10094;
+
+            </button>
+
+
+
+            <!-- NEXT -->
+
+            <button
+                class="slider-btn next"
+                onclick="changeSlide(1)"
+                aria-label="Next Image">
+
+                &#10095;
+
+            </button>
+
+
+
+            <!-- 10 DOTS -->
+
+            <div class="dots">
+
+                <span
+                    class="dot active"
+                    onclick="currentSlide(0)">
+                </span>
+
+                <span
+                    class="dot"
+                    onclick="currentSlide(1)">
+                </span>
+
+                <span
+                    class="dot"
+                    onclick="currentSlide(2)">
+                </span>
+
+                <span
+                    class="dot"
+                    onclick="currentSlide(3)">
+                </span>
+
+                <span
+                    class="dot"
+                    onclick="currentSlide(4)">
+                </span>
+
+                <span
+                    class="dot"
+                    onclick="currentSlide(5)">
+                </span>
+
+                <span
+                    class="dot"
+                    onclick="currentSlide(6)">
+                </span>
+
+                <span
+                    class="dot"
+                    onclick="currentSlide(7)">
+                </span>
+
+                <span
+                    class="dot"
+                    onclick="currentSlide(8)">
+                </span>
+
+                <span
+                    class="dot"
+                    onclick="currentSlide(9)">
+                </span>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================================
+             FEATURE BAR
+        ========================================= -->
+
+        <section class="features">
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    🎓
+                </div>
+
+                <div>
+
+                    <h3>
+                        Quality Education
+                    </h3>
+
+                    <p>
+                        Quality technical education
+                        for a better future.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    👨‍🏫
+                </div>
+
+                <div>
+
+                    <h3>
+                        Expert Faculty
+                    </h3>
+
+                    <p>
+                        Dedicated faculty for
+                        student development.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    ⚙️
+                </div>
+
+                <div>
+
+                    <h3>
+                        Practical Learning
+                    </h3>
+
+                    <p>
+                        Focus on practical and
+                        technical skills.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    👨‍🎓
+                </div>
+
+                <div>
+
+                    <h3>
+                        Student Support
+                    </h3>
+
+                    <p>
+                        Supporting students in
+                        academic growth.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    🏆
+                </div>
+
+                <div>
+
+                    <h3>
+                        Overall Development
+                    </h3>
+
+                    <p>
+                        Developing professional
+                        and social skills.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================================
+             ABOUT COLLEGE
+        ========================================= -->
+
+        <section>
+
+            <h2 class="section-title">
+                About Our College
+            </h2>
+
+
+            <div class="about">
+
+
+                <div class="about-image">
+
+                    <img
+                        src="images/gallery2.jpg"
+                        alt="SDGP Barkot College"
+                    >
+
+                </div>
+
+
+                <div class="about-text">
+
+                    <h2>
+                        Satyanand Dimri Government Polytechnic
+                    </h2>
+
+
+                    <p>
+                        Satyanand Dimri Government Polytechnic,
+                        Barkot, Uttarkashi is a government technical
+                        education institute of Uttarakhand.
+                    </p>
+
+
+                    <p>
+                        The institute provides diploma-level
+                        technical education with focus on practical
+                        knowledge, professional development and
+                        overall growth of students.
+                    </p>
+
+
+                    <a
+                        href="about.html"
+                        class="read-btn">
+
+                        Read More
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================================
+             COURSES
+        ========================================= -->
+
+        <section class="courses">
+
+            <h2 class="section-title">
+                Our Courses
+            </h2>
+
+
+            <div class="course-container">
+
+
+                <div class="course-card">
+
+                    <div class="course-icon">
+                        🏗️
+                    </div>
+
+
+                    <h3>
+                        Diploma in Civil Engineering
+                    </h3>
+
+
+                    <p>
+                        <strong>
+                            Duration:
+                        </strong>
+
+                        3 Years
+                    </p>
+
+
+                    <p>
+                        <strong>
+                            Intake:
+                        </strong>
+
+                        60
+                    </p>
+
+
+                    <a
+                        href="courses.html"
+                        class="course-btn">
+
+                        View Details
+
+                    </a>
+
+                </div>
+
+
+
+                <div class="course-card">
+
+                    <div class="course-icon">
+                        💻
+                    </div>
+
+
+                    <h3>
+                        Diploma in Information Technology
+                    </h3>
+
+
+                    <p>
+                        <strong>
+                            Duration:
+                        </strong>
+
+                        3 Years
+                    </p>
+
+
+                    <p>
+                        <strong>
+                            Intake:
+                        </strong>
+
+                        30
+                    </p>
+
+
+                    <a
+                        href="courses.html"
+                        class="course-btn">
+
+                        View Details
+
+                    </a>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================================
+             CAMPUS VIDEO
+        ========================================= -->
+
+        <section class="video-section">
+
+
+            <h2 class="section-title">
+                Campus Video
+            </h2>
+
+
+            <div class="youtube-card">
+
+
+                <!-- YOUTUBE THUMBNAIL -->
+
+                <img
+                    src="https://i.ytimg.com/vi/XFDH-jP-uCs/hqdefault.jpg"
+                    alt="SDGP Barkot Campus Video"
+                >
+
+
+                <!-- VIDEO OVERLAY -->
+
+                <div class="youtube-overlay">
+
+
+                    <!-- PLAY BUTTON -->
+
+                    <a
+                        href="https://www.youtube.com/shorts/XFDH-jP-uCs"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="youtube-play"
+                        aria-label="Watch Video">
+
+                        ▶
+
+                    </a>
+
+
+                    <h3>
+                        SDGP Barkot Campus Video
+                    </h3>
+
+
+                    <p>
+                        Watch our college campus video on YouTube
+                    </p>
+
+
+                    <a
+                        href="https://www.youtube.com/shorts/XFDH-jP-uCs"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="youtube-button">
+
+                        Watch on YouTube
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- =========================================
+         FOOTER
+    ========================================= -->
+
+    <footer>
+
+
+        <div class="footer-container">
+
+
+            <!-- COLLEGE INFORMATION -->
+
+            <div class="footer-box">
+
+                <h3>
+                    SDGP Barkot
+                </h3>
+
+
+                <p>
+                    Satyanand Dimri Uttarakhand Government
+                    Institute of Polytechnic, Barkot,
+                    Uttarkashi, Uttarakhand.
+                </p>
+
+            </div>
+
+
+
+            <!-- QUICK LINKS -->
+
+            <div class="footer-box">
+
+                <h3>
+                    Quick Links
+                </h3>
+
+
+                <ul>
+
+                    <li>
+                        <a href="index.html">
+                            Home
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="about.html">
+                            About
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="courses.html">
+                            Courses
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="gallery.html">
+                            Gallery
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="contact.html">
+                            Contact
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+
+            <!-- IMPORTANT LINKS -->
+
+            <div class="footer-box">
+
+                <h3>
+                    Important Links
+                </h3>
+
+
+                <ul>
+
+                    <li>
+                        <a
+                            href="https://www.aicte-india.org/"
+                            target="_blank"
+                            rel="noopener noreferrer">
+
+                            AICTE
+
+                        </a>
+                    </li>
+
+
+                    <li>
+                        <a
+                            href="https://ubter.in/"
+                            target="_blank"
+                            rel="noopener noreferrer">
+
+                            UBTER
+
+                        </a>
+                    </li>
+
+
+                    <li>
+                        <a
+                            href="https://uk.gov.in/"
+                            target="_blank"
+                            rel="noopener noreferrer">
+
+                            Government of Uttarakhand
+
+                        </a>
+                    </li>
+
+
+                    <li>
+                        <a
+                            href="https://scholarships.gov.in/"
+                            target="_blank"
+                            rel="noopener noreferrer">
+
+                            Scholarship Portal
+
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+
+            <!-- CONTACT -->
+
+            <div class="footer-box">
+
+                <h3>
+                    Contact Us
+                </h3>
+
+
+                <p class="contact-line">
+                    📍 Pounti, Barkot,<br>
+                    Uttarkashi, Uttarakhand - 249141
+                </p>
+
+
+                <p class="contact-line">
+                    📞 8171137187
+                </p>
+
+
+                <p class="contact-line">
+                    ✉ gpbarkot@gmail.com
+                </p>
+
+
+                <div class="social-links">
+
+                    <a
+                        href="#"
+                        title="Facebook">
+                        f
+                    </a>
+
+
+                    <a
+                        href="#"
+                        title="Instagram">
+                        i
+                    </a>
+
+
+                    <a
+                        href="#"
+                        title="YouTube">
+                        ▶
+                    </a>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- COPYRIGHT -->
+
+        <div class="copyright">
+
+            © 2026 SDGP Barkot.
+            All Rights Reserved.
+
+        </div>
+
+
+    </footer>
+
+
+
+    <!-- =========================================
+         JAVASCRIPT
+         10 IMAGE SLIDER
+    ========================================= -->
+
+    <script>
+
+
+        let slideIndex = 0;
+
+
+        const slides =
+            document.querySelectorAll(".slide");
+
+
+        const dots =
+            document.querySelectorAll(".dot");
+
+
+
+        /* SHOW SLIDE */
+
+        function showSlide(index) {
+
+
+            if (index >= slides.length) {
+
+                slideIndex = 0;
+
+            }
+
+
+            else if (index < 0) {
+
+                slideIndex =
+                    slides.length - 1;
+
+            }
+
+
+            else {
+
+                slideIndex = index;
+
+            }
+
+
+
+            /* REMOVE ACTIVE */
+
+            slides.forEach(function(slide) {
+
+                slide.classList.remove("active");
+
+            });
+
+
+            dots.forEach(function(dot) {
+
+                dot.classList.remove("active");
+
+            });
+
+
+
+            /* ADD ACTIVE */
+
+            slides[slideIndex]
+                .classList.add("active");
+
+
+            dots[slideIndex]
+                .classList.add("active");
+
+        }
+
+
+
+        /* NEXT / PREVIOUS */
+
+        function changeSlide(direction) {
+
+            showSlide(
+                slideIndex + direction
+            );
+
+        }
+
+
+
+        /* DOT CLICK */
+
+        function currentSlide(index) {
+
+            showSlide(index);
+
+        }
+
+
+
+        /* AUTOMATIC SLIDER */
+
+        setInterval(function() {
+
+            changeSlide(1);
+
+        }, 4500);
+
+
+    </script>
+
+
+</body>
+
+</html>

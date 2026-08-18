@@ -1,0 +1,2047 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Courses | SDGP Barkot</title>
+
+    <style>
+
+        /* =================================================
+           RESET
+        ================================================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f8fbff;
+            color: #172033;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+
+        /* =================================================
+           NAVBAR
+        ================================================= */
+
+        .navbar {
+            width: 100%;
+            min-height: 82px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 10px 45px;
+
+            position: sticky;
+            top: 0;
+
+            z-index: 1000;
+
+            background:
+                linear-gradient(
+                    110deg,
+                    #06142f,
+                    #0b2f6b,
+                    #075985
+                );
+
+            box-shadow:
+                0 5px 25px rgba(0, 0, 0, 0.22);
+        }
+
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+
+        .logo-area img {
+            width: 58px;
+            height: 58px;
+
+            object-fit: cover;
+
+            border-radius: 50%;
+
+            background: white;
+
+            border: 2px solid white;
+
+            box-shadow:
+                0 0 0 4px rgba(56, 189, 248, 0.20),
+                0 5px 15px rgba(0, 0, 0, 0.25);
+        }
+
+
+        .college-name h2 {
+            color: white;
+
+            font-size: 22px;
+
+            letter-spacing: 0.7px;
+
+            margin-bottom: 3px;
+        }
+
+
+        .college-name p {
+            color: #dbeafe;
+
+            font-size: 12px;
+
+            line-height: 1.35;
+        }
+
+
+        .nav-links {
+            display: flex;
+
+            align-items: center;
+
+            gap: 5px;
+        }
+
+
+        .nav-links a {
+            position: relative;
+
+            color: #e0f2fe;
+
+            font-size: 15px;
+
+            font-weight: bold;
+
+            padding: 12px 16px;
+
+            border-radius: 8px;
+
+            transition: 0.3s ease;
+        }
+
+
+        .nav-links a:hover {
+            color: white;
+
+            background:
+                rgba(56, 189, 248, 0.16);
+
+            transform: translateY(-2px);
+        }
+
+
+        .nav-links a::after {
+            content: "";
+
+            position: absolute;
+
+            left: 50%;
+            bottom: 5px;
+
+            width: 0;
+            height: 3px;
+
+            border-radius: 10px;
+
+            background: #38bdf8;
+
+            transform: translateX(-50%);
+
+            transition: 0.3s ease;
+        }
+
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 55%;
+        }
+
+
+        .nav-links a.active {
+            background:
+                rgba(255, 255, 255, 0.10);
+
+            color: white;
+        }
+
+
+        /* =================================================
+           HERO
+        ================================================= */
+
+        .page-hero {
+            min-height: 350px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            text-align: center;
+
+            color: white;
+
+            position: relative;
+
+            overflow: hidden;
+
+            background:
+                linear-gradient(
+                    rgba(3, 20, 48, 0.83),
+                    rgba(3, 79, 114, 0.80)
+                ),
+                url("images/gallery5.jpg");
+
+            background-size: cover;
+            background-position: center;
+        }
+
+
+        .page-hero::before {
+            content: "";
+
+            position: absolute;
+
+            width: 280px;
+            height: 280px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(56, 189, 248, 0.12);
+
+            top: -120px;
+            left: -80px;
+
+            filter: blur(2px);
+        }
+
+
+        .page-hero::after {
+            content: "";
+
+            position: absolute;
+
+            width: 220px;
+            height: 220px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(14, 165, 233, 0.13);
+
+            bottom: -100px;
+            right: -50px;
+        }
+
+
+        .hero-content {
+            position: relative;
+
+            z-index: 2;
+
+            padding: 30px;
+        }
+
+
+        .hero-content h1 {
+            font-size: 52px;
+
+            margin-bottom: 15px;
+
+            text-shadow:
+                0 5px 20px rgba(0,0,0,0.3);
+        }
+
+
+        .hero-content h1 span {
+            color: #38bdf8;
+        }
+
+
+        .hero-content p {
+            color: #dbeafe;
+
+            font-size: 17px;
+
+            line-height: 1.6;
+        }
+
+
+        .breadcrumb {
+            margin-top: 20px;
+
+            color: #bae6fd;
+
+            font-size: 14px;
+        }
+
+
+        .breadcrumb a {
+            color: white;
+
+            font-weight: bold;
+        }
+
+
+        /* =================================================
+           COMMON
+        ================================================= */
+
+        .section {
+            padding: 80px 6%;
+        }
+
+
+        .section-title {
+            text-align: center;
+
+            font-size: 34px;
+
+            color: #0f2f63;
+
+            margin-bottom: 15px;
+        }
+
+
+        .section-title::after {
+            content: "";
+
+            display: block;
+
+            width: 65px;
+            height: 4px;
+
+            margin: 13px auto 35px;
+
+            border-radius: 20px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #0284c7,
+                    #38bdf8
+                );
+        }
+
+
+        .section-intro {
+            max-width: 850px;
+
+            margin: 0 auto 55px;
+
+            text-align: center;
+
+            color: #64748b;
+
+            line-height: 1.8;
+
+            font-size: 16px;
+        }
+
+
+        /* =================================================
+           COURSE CARDS
+        ================================================= */
+
+        .course-container {
+            max-width: 1150px;
+
+            margin: auto;
+
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 35px;
+
+            perspective: 1200px;
+        }
+
+
+        .course-card {
+            position: relative;
+
+            overflow: hidden;
+
+            border-radius: 18px;
+
+            background: white;
+
+            border: 1px solid #dbeafe;
+
+            box-shadow:
+                0 12px 30px rgba(15, 47, 99, 0.10);
+
+            transition:
+                transform 0.45s ease,
+                box-shadow 0.45s ease;
+
+            transform-style: preserve-3d;
+        }
+
+
+        .course-card:hover {
+            transform:
+                translateY(-12px)
+                rotateX(2deg)
+                rotateY(-2deg);
+
+            box-shadow:
+                0 25px 55px
+                rgba(15, 47, 99, 0.20);
+        }
+
+
+        /* =================================================
+           COURSE IMAGE
+        ================================================= */
+
+        .course-image {
+            position: relative;
+
+            height: 270px;
+
+            overflow: hidden;
+        }
+
+
+        .course-image img {
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+
+            transition:
+                transform 0.7s ease;
+        }
+
+
+        .course-card:hover .course-image img {
+            transform: scale(1.10);
+        }
+
+
+        .course-image::after {
+            content: "";
+
+            position: absolute;
+
+            inset: 0;
+
+            background:
+                linear-gradient(
+                    transparent 35%,
+                    rgba(2, 20, 45, 0.85)
+                );
+        }
+
+
+        .course-label {
+            position: absolute;
+
+            z-index: 2;
+
+            left: 22px;
+            bottom: 20px;
+
+            padding: 8px 14px;
+
+            border-radius: 30px;
+
+            background:
+                rgba(3, 20, 48, 0.80);
+
+            border:
+                1px solid rgba(125, 211, 252, 0.50);
+
+            color: white;
+
+            font-size: 13px;
+
+            font-weight: bold;
+
+            backdrop-filter: blur(5px);
+        }
+
+
+        .course-content {
+            padding: 30px;
+        }
+
+
+        .course-content h2 {
+            color: #0f2f63;
+
+            font-size: 26px;
+
+            margin-bottom: 10px;
+        }
+
+
+        .course-content > p {
+            color: #64748b;
+
+            line-height: 1.7;
+
+            font-size: 15px;
+
+            margin-bottom: 20px;
+        }
+
+
+        /* =================================================
+           COURSE MINI INFO
+        ================================================= */
+
+        .mini-info {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 10px;
+
+            margin-bottom: 22px;
+        }
+
+
+        .mini-box {
+            text-align: center;
+
+            padding: 12px 7px;
+
+            background: #f0f9ff;
+
+            border-radius: 9px;
+
+            border: 1px solid #dbeafe;
+        }
+
+
+        .mini-box strong {
+            display: block;
+
+            color: #0369a1;
+
+            font-size: 14px;
+
+            margin-bottom: 4px;
+        }
+
+
+        .mini-box span {
+            color: #64748b;
+
+            font-size: 11px;
+        }
+
+
+        /* =================================================
+           BUTTONS
+        ================================================= */
+
+        .button-group {
+            display: flex;
+
+            gap: 10px;
+
+            flex-wrap: wrap;
+        }
+
+
+        .details-btn {
+            display: inline-block;
+
+            padding: 12px 21px;
+
+            border-radius: 8px;
+
+            color: white;
+
+            font-weight: bold;
+
+            font-size: 14px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #0369a1,
+                    #0284c7
+                );
+
+            box-shadow:
+                0 7px 18px
+                rgba(2, 132, 199, 0.20);
+
+            transition: 0.3s ease;
+        }
+
+
+        .details-btn:hover {
+            transform: translateY(-3px);
+
+            box-shadow:
+                0 12px 25px
+                rgba(2, 132, 199, 0.30);
+        }
+
+
+        .admission-btn {
+            display: inline-block;
+
+            padding: 12px 21px;
+
+            border-radius: 8px;
+
+            color: #075985;
+
+            font-weight: bold;
+
+            font-size: 14px;
+
+            background: #e0f2fe;
+
+            border: 1px solid #bae6fd;
+
+            transition: 0.3s ease;
+        }
+
+
+        .admission-btn:hover {
+            background: #bae6fd;
+
+            transform: translateY(-3px);
+        }
+
+
+        /* =================================================
+           DETAILS SECTION
+        ================================================= */
+
+        .details-section {
+            background:
+                linear-gradient(
+                    180deg,
+                    #eef8ff,
+                    #ffffff
+                );
+        }
+
+
+        .detail-container {
+            max-width: 1150px;
+
+            margin: auto;
+
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 30px;
+        }
+
+
+        .detail-card {
+            position: relative;
+
+            background: white;
+
+            border-radius: 15px;
+
+            padding: 35px;
+
+            border: 1px solid #dbeafe;
+
+            box-shadow:
+                0 10px 28px
+                rgba(15,47,99,0.08);
+
+            scroll-margin-top: 120px;
+
+            transition: 0.35s ease;
+        }
+
+
+        .detail-card:hover {
+            transform: translateY(-5px);
+
+            box-shadow:
+                0 18px 35px
+                rgba(15,47,99,0.13);
+        }
+
+
+        .detail-card h2 {
+            color: #0f2f63;
+
+            font-size: 25px;
+
+            margin-bottom: 15px;
+        }
+
+
+        .detail-card h3 {
+            color: #0369a1;
+
+            font-size: 18px;
+
+            margin-top: 25px;
+
+            margin-bottom: 12px;
+        }
+
+
+        .detail-card p {
+            color: #596579;
+
+            font-size: 15px;
+
+            line-height: 1.8;
+        }
+
+
+        .detail-card ul {
+            padding-left: 20px;
+        }
+
+
+        .detail-card li {
+            color: #596579;
+
+            font-size: 14px;
+
+            line-height: 1.8;
+
+            margin-bottom: 5px;
+        }
+
+
+        .back-link {
+            display: inline-block;
+
+            margin-top: 22px;
+
+            color: #0284c7;
+
+            font-size: 14px;
+
+            font-weight: bold;
+        }
+
+
+        .back-link:hover {
+            color: #075985;
+        }
+
+
+        /* =================================================
+           CAREER
+        ================================================= */
+
+        .career-grid {
+            max-width: 1100px;
+
+            margin: auto;
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 20px;
+        }
+
+
+        .career-card {
+            text-align: center;
+
+            padding: 28px 18px;
+
+            background: white;
+
+            border-radius: 13px;
+
+            border: 1px solid #dbeafe;
+
+            box-shadow:
+                0 7px 20px
+                rgba(15,47,99,0.07);
+
+            transition: 0.35s ease;
+        }
+
+
+        .career-card:hover {
+            transform:
+                translateY(-8px)
+                rotateX(2deg);
+
+            box-shadow:
+                0 16px 30px
+                rgba(15,47,99,0.13);
+        }
+
+
+        .career-icon {
+            width: 60px;
+            height: 60px;
+
+            margin: auto auto 15px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 50%;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #e0f2fe,
+                    #bae6fd
+                );
+
+            font-size: 28px;
+        }
+
+
+        .career-card h3 {
+            color: #0f2f63;
+
+            font-size: 17px;
+
+            margin-bottom: 8px;
+        }
+
+
+        .career-card p {
+            color: #64748b;
+
+            font-size: 13px;
+
+            line-height: 1.6;
+        }
+
+
+        /* =================================================
+           CTA
+        ================================================= */
+
+        .cta {
+            padding: 70px 6%;
+
+            text-align: center;
+
+            color: white;
+
+            background:
+                linear-gradient(
+                    120deg,
+                    #06142f,
+                    #075985
+                );
+        }
+
+
+        .cta h2 {
+            font-size: 32px;
+
+            margin-bottom: 12px;
+        }
+
+
+        .cta p {
+            color: #dbeafe;
+
+            margin-bottom: 25px;
+        }
+
+
+        .cta-btn {
+            display: inline-block;
+
+            padding: 13px 27px;
+
+            background: white;
+
+            color: #075985;
+
+            border-radius: 8px;
+
+            font-weight: bold;
+
+            transition: 0.3s ease;
+        }
+
+
+        .cta-btn:hover {
+            background: #38bdf8;
+
+            color: white;
+
+            transform: translateY(-4px);
+
+            box-shadow:
+                0 10px 25px
+                rgba(0,0,0,0.25);
+        }
+
+
+        /* =================================================
+           FOOTER
+        ================================================= */
+
+        footer {
+            color: white;
+
+            background:
+                linear-gradient(
+                    120deg,
+                    #04142f,
+                    #071f4d,
+                    #063b5c
+                );
+
+            padding-top: 55px;
+        }
+
+
+        .footer-container {
+            width: 90%;
+
+            max-width: 1300px;
+
+            margin: auto;
+
+            display: grid;
+
+            grid-template-columns:
+                1.3fr 1fr 1.2fr 1fr;
+
+            gap: 40px;
+
+            padding-bottom: 45px;
+        }
+
+
+        .footer-box h3 {
+            display: inline-block;
+
+            color: white;
+
+            font-size: 18px;
+
+            margin-bottom: 18px;
+
+            padding-bottom: 8px;
+
+            border-bottom:
+                2px solid #38bdf8;
+        }
+
+
+        .footer-box p {
+            color: #bfdbfe;
+
+            font-size: 14px;
+
+            line-height: 1.8;
+
+            margin-bottom: 7px;
+        }
+
+
+        .footer-box ul {
+            list-style: none;
+        }
+
+
+        .footer-box li {
+            margin-bottom: 10px;
+        }
+
+
+        .footer-box a {
+            color: #bfdbfe;
+
+            transition: 0.3s ease;
+        }
+
+
+        .footer-box a:hover {
+            color: #38bdf8;
+
+            padding-left: 5px;
+        }
+
+
+        .social-links {
+            display: flex;
+
+            gap: 10px;
+
+            margin-top: 15px;
+        }
+
+
+        .social-links a {
+            width: 38px;
+            height: 38px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 50%;
+
+            color: white;
+
+            background:
+                rgba(56,189,248,0.18);
+
+            border:
+                1px solid
+                rgba(125,211,252,0.35);
+
+            font-weight: bold;
+
+            transition: 0.3s ease;
+        }
+
+
+        .social-links a:hover {
+            background: #0ea5e9;
+
+            transform: translateY(-4px);
+        }
+
+
+        .copyright {
+            border-top:
+                1px solid
+                rgba(255,255,255,0.12);
+
+            text-align: center;
+
+            padding: 18px;
+
+            color: #93c5fd;
+
+            font-size: 13px;
+        }
+
+
+        /* =================================================
+           RESPONSIVE
+        ================================================= */
+
+        @media (max-width: 1100px) {
+
+            .navbar {
+                padding: 10px 25px;
+            }
+
+            .nav-links a {
+                padding: 10px 11px;
+            }
+
+            .career-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .footer-container {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+        }
+
+
+        @media (max-width: 800px) {
+
+            .navbar {
+                flex-direction: column;
+
+                gap: 15px;
+
+                padding: 15px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+
+                justify-content: center;
+            }
+
+            .hero-content h1 {
+                font-size: 40px;
+            }
+
+            .course-container,
+            .detail-container {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+
+        @media (max-width: 550px) {
+
+            .college-name h2 {
+                font-size: 18px;
+            }
+
+            .college-name p {
+                font-size: 10px;
+            }
+
+            .logo-area img {
+                width: 50px;
+                height: 50px;
+            }
+
+            .hero-content h1 {
+                font-size: 32px;
+            }
+
+            .section {
+                padding: 55px 5%;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+
+            .course-image {
+                height: 220px;
+            }
+
+            .mini-info {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .career-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =================================================
+         NAVBAR
+    ================================================= -->
+
+    <header>
+
+        <nav class="navbar">
+
+
+            <div class="logo-area">
+
+                <img
+                    src="images/logo.jpg"
+                    alt="SDGP Barkot Logo"
+                >
+
+
+                <div class="college-name">
+
+                    <h2>
+                        SDGP BARKOT
+                    </h2>
+
+                    <p>
+                        Satyanand Dimri Uttarakhand Government<br>
+                        Institute of Polytechnic, Barkot, Uttarkashi
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="nav-links">
+
+                <a href="index.html">
+                    Home
+                </a>
+
+                <a href="about.html">
+                    About
+                </a>
+
+                <a
+                    href="courses.html"
+                    class="active">
+                    Courses
+                </a>
+
+                <a href="gallery.html">
+                    Gallery
+                </a>
+
+                <a href="admission.html">
+                    Admission
+                </a>
+
+                <a href="contact.html">
+                    Contact
+                </a>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+
+
+    <!-- =================================================
+         HERO
+    ================================================= -->
+
+    <section class="page-hero">
+
+        <div class="hero-content">
+
+            <h1>
+                Our <span>Courses</span>
+            </h1>
+
+            <p>
+                Explore technical diploma programmes
+                and build your professional future.
+            </p>
+
+
+            <div class="breadcrumb">
+
+                <a href="index.html">
+                    Home
+                </a>
+
+                &nbsp; / &nbsp;
+
+                Courses
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         COURSE SECTION
+    ================================================= -->
+
+    <section class="section">
+
+
+        <h2 class="section-title">
+            Technical Education Programmes
+        </h2>
+
+
+        <p class="section-intro">
+
+            SDGP Barkot provides diploma-level technical
+            education with a focus on academic learning,
+            practical knowledge, technical skills and
+            professional development.
+
+        </p>
+
+
+
+        <div class="course-container">
+
+
+            <!-- =================================================
+                 CIVIL ENGINEERING CARD
+            ================================================= -->
+
+            <div class="course-card">
+
+
+                <div class="course-image">
+
+                    <img
+                        src="images/gallery7.jpg"
+                        alt="Civil Engineering"
+                    >
+
+
+                    <div class="course-label">
+                        🏗️ Diploma Programme
+                    </div>
+
+                </div>
+
+
+                <div class="course-content">
+
+                    <h2>
+                        Civil Engineering
+                    </h2>
+
+
+                    <p>
+                        Learn the fundamentals of construction,
+                        infrastructure, surveying, building
+                        materials and civil engineering practices.
+                    </p>
+
+
+                    <div class="mini-info">
+
+                        <div class="mini-box">
+
+                            <strong>
+                                3 Years
+                            </strong>
+
+                            <span>
+                                Duration
+                            </span>
+
+                        </div>
+
+
+                        <div class="mini-box">
+
+                            <strong>
+                                Diploma
+                            </strong>
+
+                            <span>
+                                Level
+                            </span>
+
+                        </div>
+
+
+                        <div class="mini-box">
+
+                            <strong>
+                                Practical
+                            </strong>
+
+                            <span>
+                                Learning
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="button-group">
+
+                        <!-- INTERLINK TO CIVIL DETAILS -->
+
+                        <a
+                            href="#civil-details"
+                            class="details-btn">
+
+                            View Full Details →
+
+                        </a>
+
+
+                        <!-- INTERLINK TO ADMISSION -->
+
+                        <a
+                            href="admission.html"
+                            class="admission-btn">
+
+                            Admission
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 IT CARD
+            ================================================= -->
+
+            <div class="course-card">
+
+
+                <div class="course-image">
+
+                    <img
+                        src="images/gallery4.jpg"
+                        alt="Information Technology"
+                    >
+
+
+                    <div class="course-label">
+                        💻 Diploma Programme
+                    </div>
+
+                </div>
+
+
+                <div class="course-content">
+
+                    <h2>
+                        Information Technology
+                    </h2>
+
+
+                    <p>
+                        Explore programming, web development,
+                        databases, networking, software and
+                        modern computing technologies.
+                    </p>
+
+
+                    <div class="mini-info">
+
+                        <div class="mini-box">
+
+                            <strong>
+                                3 Years
+                            </strong>
+
+                            <span>
+                                Duration
+                            </span>
+
+                        </div>
+
+
+                        <div class="mini-box">
+
+                            <strong>
+                                Diploma
+                            </strong>
+
+                            <span>
+                                Level
+                            </span>
+
+                        </div>
+
+
+                        <div class="mini-box">
+
+                            <strong>
+                                Practical
+                            </strong>
+
+                            <span>
+                                Learning
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="button-group">
+
+                        <!-- INTERLINK TO IT DETAILS -->
+
+                        <a
+                            href="#it-details"
+                            class="details-btn">
+
+                            View Full Details →
+
+                        </a>
+
+
+                        <!-- INTERLINK TO ADMISSION -->
+
+                        <a
+                            href="admission.html"
+                            class="admission-btn">
+
+                            Admission
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         DETAILED COURSES
+    ================================================= -->
+
+    <section class="section details-section">
+
+
+        <h2 class="section-title">
+            Course Details
+        </h2>
+
+
+        <p class="section-intro">
+
+            Select a programme above to explore its detailed
+            learning areas and important subjects.
+
+        </p>
+
+
+
+        <div class="detail-container">
+
+
+            <!-- =================================================
+                 CIVIL DETAILS
+            ================================================= -->
+
+            <div
+                class="detail-card"
+                id="civil-details">
+
+
+                <h2>
+                    🏗️ Civil Engineering
+                </h2>
+
+
+                <p>
+
+                    Civil Engineering deals with the planning,
+                    design, construction and maintenance of
+                    buildings, roads, structures and other
+                    infrastructure.
+
+                </p>
+
+
+                <h3>
+                    Major Learning Areas
+                </h3>
+
+
+                <ul>
+
+                    <li>
+                        Engineering Drawing
+                    </li>
+
+                    <li>
+                        Surveying
+                    </li>
+
+                    <li>
+                        Building Construction
+                    </li>
+
+                    <li>
+                        Construction Materials
+                    </li>
+
+                    <li>
+                        Structural Engineering Basics
+                    </li>
+
+                    <li>
+                        Transportation Engineering
+                    </li>
+
+                    <li>
+                        Practical and Field Work
+                    </li>
+
+                </ul>
+
+
+                <h3>
+                    Career Areas
+                </h3>
+
+
+                <ul>
+
+                    <li>
+                        Construction Industry
+                    </li>
+
+                    <li>
+                        Infrastructure Projects
+                    </li>
+
+                    <li>
+                        Surveying Work
+                    </li>
+
+                    <li>
+                        Site Supervision
+                    </li>
+
+                </ul>
+
+
+                <a
+                    href="#top"
+                    class="back-link">
+
+                    ↑ Back to Courses
+
+                </a>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 IT DETAILS
+            ================================================= -->
+
+            <div
+                class="detail-card"
+                id="it-details">
+
+
+                <h2>
+                    💻 Information Technology
+                </h2>
+
+
+                <p>
+
+                    Information Technology focuses on computer
+                    systems, programming, software development,
+                    databases, networking and modern computing
+                    technologies.
+
+                </p>
+
+
+                <h3>
+                    Major Learning Areas
+                </h3>
+
+
+                <ul>
+
+                    <li>
+                        Programming Fundamentals
+                    </li>
+
+                    <li>
+                        Web Development
+                    </li>
+
+                    <li>
+                        Database Management
+                    </li>
+
+                    <li>
+                        Computer Networks
+                    </li>
+
+                    <li>
+                        Software Development
+                    </li>
+
+                    <li>
+                        Operating Systems
+                    </li>
+
+                    <li>
+                        Practical and Project Work
+                    </li>
+
+                </ul>
+
+
+                <h3>
+                    Career Areas
+                </h3>
+
+
+                <ul>
+
+                    <li>
+                        Web Development
+                    </li>
+
+                    <li>
+                        Software Development
+                    </li>
+
+                    <li>
+                        IT Support
+                    </li>
+
+                    <li>
+                        Networking
+                    </li>
+
+                </ul>
+
+
+                <a
+                    href="#top"
+                    class="back-link">
+
+                    ↑ Back to Courses
+
+                </a>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         CAREER OPPORTUNITIES
+    ================================================= -->
+
+    <section class="section">
+
+
+        <h2 class="section-title">
+            Career Opportunities
+        </h2>
+
+
+        <div class="career-grid">
+
+
+            <div class="career-card">
+
+                <div class="career-icon">
+                    💻
+                </div>
+
+                <h3>
+                    Web Development
+                </h3>
+
+                <p>
+                    Opportunities in website and
+                    web application development.
+                </p>
+
+            </div>
+
+
+            <div class="career-card">
+
+                <div class="career-icon">
+                    🏗️
+                </div>
+
+                <h3>
+                    Construction
+                </h3>
+
+                <p>
+                    Opportunities in construction
+                    and infrastructure projects.
+                </p>
+
+            </div>
+
+
+            <div class="career-card">
+
+                <div class="career-icon">
+                    🌐
+                </div>
+
+                <h3>
+                    IT & Networking
+                </h3>
+
+                <p>
+                    Computer, networking and
+                    technical support roles.
+                </p>
+
+            </div>
+
+
+            <div class="career-card">
+
+                <div class="career-icon">
+                    📚
+                </div>
+
+                <h3>
+                    Higher Studies
+                </h3>
+
+                <p>
+                    Continue education after
+                    completing diploma.
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         ADMISSION CTA
+    ================================================= -->
+
+    <section class="cta">
+
+        <h2>
+            Ready to Start Your Journey?
+        </h2>
+
+
+        <p>
+            Visit the admission page and fill out
+            the admission form.
+        </p>
+
+
+        <a
+            href="admission.html"
+            class="cta-btn">
+
+            Go to Admission Form →
+
+        </a>
+
+    </section>
+
+
+
+    <!-- =================================================
+         FOOTER
+    ================================================= -->
+
+    <footer>
+
+
+        <div class="footer-container">
+
+
+            <div class="footer-box">
+
+                <h3>
+                    SDGP Barkot
+                </h3>
+
+                <p>
+                    Satyanand Dimri Uttarakhand Government
+                    Institute of Polytechnic, Barkot,
+                    Uttarkashi, Uttarakhand.
+                </p>
+
+            </div>
+
+
+            <div class="footer-box">
+
+                <h3>
+                    Quick Links
+                </h3>
+
+                <ul>
+
+                    <li>
+                        <a href="index.html">
+                            Home
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="about.html">
+                            About
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="courses.html">
+                            Courses
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="gallery.html">
+                            Gallery
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="admission.html">
+                            Admission
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="contact.html">
+                            Contact
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <div class="footer-box">
+
+                <h3>
+                    Important Links
+                </h3>
+
+                <ul>
+
+                    <li>
+                        <a
+                            href="https://www.aicte-india.org/"
+                            target="_blank">
+                            AICTE
+                        </a>
+                    </li>
+
+                    <li>
+                        <a
+                            href="https://ubter.in/"
+                            target="_blank">
+                            UBTER
+                        </a>
+                    </li>
+
+                    <li>
+                        <a
+                            href="https://uk.gov.in/"
+                            target="_blank">
+                            Government of Uttarakhand
+                        </a>
+                    </li>
+
+                    <li>
+                        <a
+                            href="https://scholarships.gov.in/"
+                            target="_blank">
+                            Scholarship Portal
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <div class="footer-box">
+
+                <h3>
+                    Contact Us
+                </h3>
+
+                <p>
+                    📍 Pounti, Barkot,<br>
+                    Uttarkashi, Uttarakhand
+                </p>
+
+                <p>
+                    📞 8171137187
+                </p>
+
+                <p>
+                    ✉ gpbarkot@gmail.com
+                </p>
+
+
+                <div class="social-links">
+
+                    <a href="#">
+                        f
+                    </a>
+
+                    <a href="#">
+                        i
+                    </a>
+
+                    <a href="#">
+                        ▶
+                    </a>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+        <div class="copyright">
+
+            © 2026 SDGP Barkot.
+            All Rights Reserved.
+
+        </div>
+
+
+    </footer>
+
+
+</body>
+
+</html>
